@@ -3,7 +3,7 @@
 # docker compose up --build -d
 
 # Builder Frontend
-FROM oven/bun AS fe-builder
+FROM oven/bun:1.5.0 AS fe-builder
 WORKDIR /usr/src/app
 COPY public ./public
 COPY core ./core
