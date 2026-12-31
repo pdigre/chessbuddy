@@ -147,20 +147,22 @@ export class RulesService {
           if (c2 == 'q' || c2 == 'r' || c2 == 'b' || c2 == 'n') {
             to = i;
           }
-        } else if (
-          c2 == 'K' &&
-          from == 60 &&
-          ((i == 58 && brd2.charAt(59) == 'R') || (i == 62 && brd2.charAt(61) == 'R'))
-        ) {
+        } else if (src == 'K' && from == 60 && (i == 58 || i == 62)) {
           // Castling white
-          to = i;
-        } else if (
-          c2 == 'k' &&
-          from == 4 &&
-          ((i == 6 && brd2.charAt(5) == 'r') || (i == 2 && brd2.charAt(3) == 'r'))
-        ) {
+          if (
+            c2 == 'K' &&
+            ((i == 58 && brd2.charAt(59) == 'R') || (i == 62 && brd2.charAt(61) == 'R'))
+          ) {
+            to = i;
+          }
+        } else if (src == 'k' && from == 4 && (i == 2 || i == 6)) {
           // Castling black
-          to = i;
+          if (
+            c2 == 'k' &&
+            ((i == 6 && brd2.charAt(5) == 'r') || (i == 2 && brd2.charAt(3) == 'r'))
+          ) {
+            to = i;
+          }
         } else if (c2 == src) {
           // Simple move to
           to = i;

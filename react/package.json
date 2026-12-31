@@ -20,7 +20,7 @@
     "build": "vite build",
     "lint": "eslint ./src/**/*.{ts,tsx}",
     "lint:fix": "eslint ./src/**/*.{ts,tsx} --fix",
-    "test": "bun test"
+    "test": "bun test --pass-with-no-tests"
   },
   "eslintConfig": {
     "extends": [
@@ -76,6 +76,7 @@
     "ts-jest": "^29.4.6",
     "typescript": "5.9.3",
     "vite": "7.1.12",
+    "vite-plugin-pwa": "^2.0.0",
     "vite-tsconfig-paths": "5.1.4"
   }
 }

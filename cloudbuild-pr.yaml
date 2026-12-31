@@ -1,0 +1,16 @@
+steps:
+  # 1. Run tests across all workspaces
+  - id: 'test'
+    name: 'oven/bun:1.5.0'
+    entrypoint: sh
+    args:
+      - '-c'
+      - 'bun install && bun run test'
+
+  # 2. Verify the Docker image builds (without pushing or deploying)
+  - id: 'build'
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'chessbuddy:pr-$COMMIT_SHA', '.']
+
+options:
+  logging: CLOUD_LOGGING_ONLY

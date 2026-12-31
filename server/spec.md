@@ -161,7 +161,7 @@ Specific files:
 
 - `/manifest.json` → `../public/manifest.json`
 - `/openings.js` → `../public/openings.js`
-- `/service-worker.js` → `../public/service-worker.js`
+- `/service-worker.js` → `../react/dist/service-worker.js` (served with `Cache-Control: no-cache`)
 - `/wc.html` → `../wc/dist/index.html`
 
 SPA fallback:

@@ -3,9 +3,14 @@ import * as model from '../model/model';
 
 export class StorageService {
   storeLines = (name: string, lines: string[]) => {
-    return localStorage.setItem(name, lines.join('\n') ?? []);
+    if (isBrowser) {
+      return localStorage.setItem(name, lines.join('\n') ?? []);
+    }
   };
   restoreLines = (name: string, init: string[]) => {
+    if (!isBrowser) {
+      return init;
+    }
     try {
       return localStorage.getItem(name)?.replace(/\r/g, '').split('\n') ?? init;
     } catch (error) {

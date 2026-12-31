@@ -5,6 +5,7 @@
     "@adobe/lit-mobx": "2.2.2",
     "@material/web": "2.4.0",
     "chessboard-element": "1.2.0",
+    "lit": "2.8.0",
     "lit-element": "4.2.1",
     "mobx": "6.13.7"
   },
@@ -14,7 +15,7 @@
     "build": "vite build",
     "lint": "eslint src/*.ts",
     "lint:fix": "eslint src/*.ts --fix",
-    "test": "bun test"
+    "test": "bun test --pass-with-no-tests"
   },
   "devDependencies": {
     "esbuild": "0.25.9",
