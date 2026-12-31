@@ -16,3 +16,8 @@ build
 /core/bun.lock
 /react/package-lock.json
 /react/bun.lock
+/server/.env
+/server/bun.lock
+/tools/bun.lock
+/wc/bun.lock
+/bun.lock
