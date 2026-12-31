@@ -1,0 +1,10 @@
+.git
+.idea
+.vscode
+node_modules
+**/node_modules
+**/dist
+**/build
+**/*.tsbuildinfo
+**/.env
+assets
