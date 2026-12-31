@@ -1,4 +1,4 @@
-import React, { MouseEvent, useRef } from 'react';
+import React, { MouseEvent, useEffect, useRef, useState } from 'react';
 import { Human } from '../../core/model/human';
 import { ConnectService } from '../../core/service/connect.service';
 import { observer } from 'mobx-react';
@@ -15,7 +15,21 @@ export const ConfigHuman = observer(
     );
 
     const uploadRef = useRef<HTMLInputElement>(null);
+    const [isOnline, setIsOnline] = useState(
+      typeof navigator !== 'undefined' ? navigator.onLine : true
+    );
     const hasEmail = hasSelect && (item as Human).email;
+
+    useEffect(() => {
+      const handleOnline = () => setIsOnline(true);
+      const handleOffline = () => setIsOnline(false);
+      window.addEventListener('online', handleOnline);
+      window.addEventListener('offline', handleOffline);
+      return () => {
+        window.removeEventListener('online', handleOnline);
+        window.removeEventListener('offline', handleOffline);
+      };
+    }, []);
 
     const downloadPlayerAction = (event: MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
@@ -67,9 +81,9 @@ export const ConfigHuman = observer(
           />
           <ConfigButton
             onClick={connectPlayerAction}
-            label="Update"
+            label={isOnline ? 'Update' : 'Update (Offline)'}
             icon={<MdOnlinePrediction />}
-            disabled={!hasEmail}
+            disabled={!hasEmail || !isOnline}
           />
         </ConfigListButtons>
         <ConfigPopup show={show} type={type} onSave={onSave}>

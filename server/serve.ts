@@ -48,7 +48,30 @@ Bun.serve({
       const filePath = '../react/dist/index.html';
       const file = Bun.file(filePath);
       console.log(`<OK> ${pathname} => ${filePath}`);
-      return new Response(file);
+      return new Response(file, {
+        headers: {
+          'Content-Type': file.type,
+          'Cache-Control': 'no-cache',
+        },
+      });
+    }
+
+    // Serve the Vite-generated Workbox service worker with no-cache so updates propagate cleanly
+    if (pathname === '/service-worker.js') {
+      const filePath = '../react/dist/service-worker.js';
+      const file = Bun.file(filePath);
+      if (await file.exists()) {
+        console.log(`<OK> ${pathname} => ${filePath}`);
+        return new Response(file, {
+          headers: {
+            'Content-Type': 'application/javascript; charset=utf-8',
+            'Cache-Control': 'no-cache',
+            'Service-Worker-Allowed': '/',
+          },
+        });
+      }
+      console.error(`Service worker not found: ${filePath}`);
+      return new Response('Not Found', { status: 404 });
     }
 
     // Define routes for asset directories
@@ -78,7 +101,6 @@ Bun.serve({
     const staticFileRoutes: Record<string, string> = {
       '/manifest.json': '../public/manifest.json',
       '/openings.js': '../public/openings.js',
-      '/service-worker.js': '../public/service-worker.js',
       '/wc.html': '../wc/dist/index.html',
     };
 

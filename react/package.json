@@ -76,6 +76,7 @@
     "ts-jest": "^29.4.6",
     "typescript": "5.9.3",
     "vite": "7.1.12",
+    "vite-plugin-pwa": "^2.0.0",
     "vite-tsconfig-paths": "5.1.4"
   }
 }

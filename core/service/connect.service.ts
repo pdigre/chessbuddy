@@ -20,6 +20,14 @@ const CLIENT_ID = '210193644238-4kfjtd85p04vu3f8n3vsrmfp2191fia8.apps.googleuser
 export class ConnectService {
   readonly connectAction: (human: Human) => void = async human => {
     try {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        messageService.error(
+          'Offline',
+          'Cannot sync games while offline. Please reconnect and try again.'
+        );
+        return;
+      }
+
       // Request the Google ID token from the user
       // This requires the Google Sign-In library to be loaded
       // and initialized in the index.html or similar
