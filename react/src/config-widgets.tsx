@@ -9,9 +9,9 @@ import {
   NativeSelect,
   ButtonPropsVariantOverrides,
 } from '@mui/material';
-import { renderingService } from '../../common/service/index.service';
+import { renderingService } from '../../core/service/index.service';
 import { action } from 'mobx';
-import { getProp, setProp } from '../../common/model/model';
+import { getProp, setProp } from '../../core/model/model';
 
 export const ConfigButton: React.FC<{
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;

@@ -1,5 +1,5 @@
 {
-  "name": "chessbuddy_common",
+  "name": "chessbuddy_core",
   "version": "0.55.0",
   "homepage": ".",
   "type": "module",

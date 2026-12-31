@@ -1,6 +1,6 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import { ConfigService, ListType } from '../../common/service/config.service';
+import { ConfigService, ListType } from '../../core/service/config.service';
 import { ConfigListButtons, ConfigListTable, ConfigPopup } from './config-lists';
 import { ConfigText } from './config-widgets';
 

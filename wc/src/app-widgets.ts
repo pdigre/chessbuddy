@@ -1,14 +1,14 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { clockService, openingsService } from '../../common/service/index.service.ts';
+import { clockService, openingsService } from '../../core/service/index.service.ts';
 import { MobxLitElement } from '@adobe/lit-mobx';
-import { PlayService } from '../../common/service/play.service.ts';
-import { ClockService } from '../../common/service/clock.service.ts';
+import { PlayService } from '../../core/service/play.service.ts';
+import { ClockService } from '../../core/service/clock.service.ts';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';
-import { AnalyzerService } from '../../common/service/analyzer.service.ts';
+import { AnalyzerService } from '../../core/service/analyzer.service.ts';
 import { property } from 'lit-element/decorators.js';
-import { RenderingService } from '../../common/service/rendering.service.ts';
+import { RenderingService } from '../../core/service/rendering.service.ts';
 
 @customElement('cb-cp')
 export class CP extends MobxLitElement {

@@ -3,7 +3,7 @@ import { customElement } from 'lit/decorators.js';
 import { property } from 'lit-element/decorators.js';
 import { MD_ICONS, TW_CSS } from './css';
 import { css, LitElement } from 'lit-element';
-import { getProp, setProp } from '../../common/model/model.ts';
+import { getProp, setProp } from '../../core/model/model.ts';
 import { action } from 'mobx';
 
 @customElement('cb-config-button')

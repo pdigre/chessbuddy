@@ -1,6 +1,6 @@
-# ChessBuddy Common Module Specifications
+# ChessBuddy Core Module Specifications
 
-This document outlines the functional specifications for the `common` module, which contains shared logic, models, and services for the ChessBuddy application.
+This document outlines the functional specifications for the `core` module, which contains shared logic, models, and services for the ChessBuddy application.
 
 ## 1. Chess Rules (RulesService)
 
@@ -69,7 +69,7 @@ The `BluetoothService` handles connection to physical chess boards (e.g., Chessn
 
 ## 6. OpenSpec task backlog (from GitHub issues)
 
-This section translates open GitHub issues into implementable tasks for the `common` module.
+This section translates open GitHub issues into implementable tasks for the `core` module.
 
 ### Task C-199: Optional faint bleep on illegal position
 
@@ -115,7 +115,7 @@ This section translates open GitHub issues into implementable tasks for the `com
   - incoming board FEN (decoded),
   - computed diff,
   - chosen interpretation (move, capture, castle, promotion, “unknown”).
-- Add a recovery strategy (no UI work in `common`, just state handling), such as:
+- Add a recovery strategy (no UI work in `core`, just state handling), such as:
   - Reset/rewind the “expected” board state after N consecutive unknown transitions.
   - Or re-sync from the physical board as authoritative if configured.
 - Ensure that a single bad packet doesn’t permanently wedge move detection.
@@ -358,7 +358,7 @@ This section translates open GitHub issues into implementable tasks for the `com
 **Requirements**
 - Introduce an interface for remote persistence (save/load).
 - Keep existing behavior by providing the current backend implementation.
-- MySQL implementation itself may live outside `common`, but the interface belongs here.
+- MySQL implementation itself may live outside `core`, but the interface belongs here.
 
 **Acceptance criteria**
 - Storage calls from UI go through an interface.
@@ -380,4 +380,4 @@ This section translates open GitHub issues into implementable tasks for the `com
 - Provide fallbacks/no-ops where unavailable.
 
 **Acceptance criteria**
-- `common` can run in constrained webviews without crashing.
+- `core` can run in constrained webviews without crashing.

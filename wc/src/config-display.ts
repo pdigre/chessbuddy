@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { TW_CSS } from './css.ts';
 import { css, LitElement } from 'lit-element';
-import { configService, renderingService } from '../../common/service/index.service.ts';
+import { configService, renderingService } from '../../core/service/index.service.ts';
 
 @customElement('cb-config-display')
 export class ConfigDisplay extends LitElement {

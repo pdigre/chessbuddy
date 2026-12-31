@@ -6,13 +6,13 @@
 FROM oven/bun AS fe-builder
 WORKDIR /usr/src/app
 COPY public ./public
-COPY common ./common
+COPY core ./core
 COPY server ./server
 COPY react ./react
 COPY wc ./wc
 RUN mkdir assets
 
-WORKDIR /usr/src/app/common
+WORKDIR /usr/src/app/core
 RUN bun install
 
 RUN echo "Installing dependencies and building react..."

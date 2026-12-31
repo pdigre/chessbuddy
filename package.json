@@ -2,7 +2,7 @@
   "name": "chessbuddy-monorepo",
   "private": true,
   "workspaces": [
-    "common",
+    "core",
     "public",
     "react",
     "server",

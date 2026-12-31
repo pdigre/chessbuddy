@@ -1,9 +1,9 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { dashboardService } from '../../common/service/index.service';
-import { HistoryService } from '../../common/service/history.service';
-import { PlayService } from '../../common/service/play.service';
+import { dashboardService } from '../../core/service/index.service';
+import { HistoryService } from '../../core/service/history.service';
+import { PlayService } from '../../core/service/play.service';
 import { action } from 'mobx';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';

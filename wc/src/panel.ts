@@ -1,10 +1,10 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { DashboardService } from '../../common/service/dashboard.service';
-import { EditService } from '../../common/service/edit.service';
-import { HistoryService } from '../../common/service/history.service';
-import { configService, playService } from '../../common/service/index.service';
+import { DashboardService } from '../../core/service/dashboard.service';
+import { EditService } from '../../core/service/edit.service';
+import { HistoryService } from '../../core/service/history.service';
+import { configService, playService } from '../../core/service/index.service';
 import { TW_CSS, MD_ICONS } from './css';
 import { css } from 'lit-element';
 

@@ -1,7 +1,7 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { MediaService } from '../../common/service/media.service';
+import { MediaService } from '../../core/service/media.service';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';
 

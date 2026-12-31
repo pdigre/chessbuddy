@@ -1,8 +1,8 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { playService } from '../../common/service/index.service';
-import { ConfigService } from '../../common/service/config.service';
+import { playService } from '../../core/service/index.service';
+import { ConfigService } from '../../core/service/config.service';
 import { TW_CSS } from './css';
 import { css } from 'lit-element';
 

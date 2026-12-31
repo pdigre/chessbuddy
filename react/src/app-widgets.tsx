@@ -1,10 +1,10 @@
 import { observer } from 'mobx-react';
-import { AnalyzerService } from '../../common/service/analyzer.service';
-import { ClockService } from '../../common/service/clock.service';
-import { PlayService } from '../../common/service/play.service';
-import { clockService, openingsService } from '../../common/service/index.service';
+import { AnalyzerService } from '../../core/service/analyzer.service';
+import { ClockService } from '../../core/service/clock.service';
+import { PlayService } from '../../core/service/play.service';
+import { clockService, openingsService } from '../../core/service/index.service';
 import React from 'react';
-import { RenderingService } from '../../common/service/rendering.service';
+import { RenderingService } from '../../core/service/rendering.service';
 
 export const CP = observer(
   ({ analyzer, rendering }: { analyzer: AnalyzerService; rendering: RenderingService }) => {

@@ -2,12 +2,12 @@ import { MobxLitElement } from '@adobe/lit-mobx';
 import { PropertyValueMap, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { MdDialog } from '@material/web/dialog/dialog';
-import { MessageService, messageType } from '../../common/service/message.service';
+import { MessageService, messageType } from '../../core/service/message.service';
 import { action } from 'mobx';
 import { TW_CSS, MD_ICONS } from './css';
 import { css, TemplateResult } from 'lit-element';
 import { SVG_DRAW, SVG_KING } from './svg';
-import { configService } from '../../common/service/index.service';
+import { configService } from '../../core/service/index.service';
 
 @customElement('cb-message-dialog')
 export class MessageDialog extends MobxLitElement {

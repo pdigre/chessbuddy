@@ -1,8 +1,8 @@
 import React, { ChangeEvent, MouseEvent, ReactElement } from 'react';
 import { Box, Dialog, Tab, Tabs } from '@mui/material';
-import { connectService } from '../../common/service/index.service';
+import { connectService } from '../../core/service/index.service';
 import { observer } from 'mobx-react';
-import { ConfigService } from '../../common/service/config.service';
+import { ConfigService } from '../../core/service/config.service';
 import { FaChess, FaClock, FaConnectdevelop, FaRobot } from 'react-icons/fa';
 import { MdMonitor, MdPeople } from 'react-icons/md';
 import { ConfigHuman } from './config-human';

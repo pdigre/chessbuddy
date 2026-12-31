@@ -1,10 +1,10 @@
 import React, { MouseEvent, useRef } from 'react';
-import { Human } from '../../common/model/human';
-import { ConnectService } from '../../common/service/connect.service';
+import { Human } from '../../core/model/human';
+import { ConnectService } from '../../core/service/connect.service';
 import { observer } from 'mobx-react';
-import { historyService } from '../../common/service/index.service';
+import { historyService } from '../../core/service/index.service';
 import { MdDownload, MdOnlinePrediction, MdUpload } from 'react-icons/md';
-import { ConfigService, ListType } from '../../common/service/config.service';
+import { ConfigService, ListType } from '../../core/service/config.service';
 import { ConfigListButtons, ConfigListTable, ConfigPopup } from './config-lists';
 import { ConfigButton, ConfigText } from './config-widgets';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ConfigService, ListType } from '../../common/service/config.service';
+import { ConfigService, ListType } from '../../core/service/config.service';
 import { observer } from 'mobx-react';
 import { MdBluetoothConnected, MdDelete } from 'react-icons/md';
 import { action } from 'mobx';

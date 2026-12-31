@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from '@mui/material';
 import { observer } from 'mobx-react';
-import { CALLBACK, MessageService, messageType } from '../../common/service/message.service';
+import { CALLBACK, MessageService, messageType } from '../../core/service/message.service';
 import {
   FaChessQueen,
   FaChessRook,
@@ -17,7 +17,7 @@ import {
   FaRegHandshake,
 } from 'react-icons/fa';
 import { MdCheck, MdCancel } from 'react-icons/md';
-import { configService } from '../../common/service/index.service';
+import { configService } from '../../core/service/index.service';
 import { ConfigButton } from './config-widgets';
 
 const msgHolder: {

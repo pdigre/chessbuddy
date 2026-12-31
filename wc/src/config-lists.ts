@@ -1,11 +1,11 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { configService } from '../../common/service/index.service';
-import { ListMode, ListType } from '../../common/service/config.service';
+import { configService } from '../../core/service/index.service';
+import { ListMode, ListType } from '../../core/service/config.service';
 import { property } from 'lit-element/decorators.js';
 import { MD_ICONS, TW_CSS } from './css';
 import { css, LitElement } from 'lit-element';
-import { ListItem } from '../../common/model/model.ts';
+import { ListItem } from '../../core/model/model.ts';
 
 export const LIST_CSS = css`
   cb\-config\-list,
