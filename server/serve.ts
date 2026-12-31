@@ -1,10 +1,10 @@
 import { handlers } from './src/endpoints';
-import commonPackage from '../common/package.json' with { type: 'json' };
+import corePackage from '../core/package.json' with { type: 'json' };
 import { initSSR, handleSSR } from './src/ssr_router.ts';
 import { join } from 'node:path';
 
 const port = parseInt(process.env.PORT || '8080');
-console.log(`ChessBuddy version ${commonPackage.version} http://localhost:${port}/index.html`);
+console.log(`ChessBuddy version ${corePackage.version} http://localhost:${port}/index.html`);
 
 // Initialize SSR routes
 await initSSR();

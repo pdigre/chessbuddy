@@ -26,6 +26,6 @@
     "allowJs": true,
     "types": ["bun-types", "web"]
   },
-  "include": ["src", "../common/model", "../common/services"],
+  "include": ["src", "../core/model", "../core/service"],
   "exclude": ["node_modules", "dist"]
 }

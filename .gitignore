@@ -12,7 +12,12 @@ build
 # .idea
 .vscode
 /assets/
-/common/tmp_decode_debug.ts
-/common/bun.lock
+/core/tmp_decode_debug.ts
+/core/bun.lock
 /react/package-lock.json
 /react/bun.lock
+/server/.env
+/server/bun.lock
+/tools/bun.lock
+/wc/bun.lock
+/bun.lock

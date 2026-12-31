@@ -7,10 +7,10 @@ import {
   DialogTitle,
 } from '@mui/material';
 import { MdAdd, MdDelete, MdEdit, MdSave } from 'react-icons/md';
-import { ListMode, ListType } from '../../common/service/config.service';
-import { configService } from '../../common/service/index.service';
+import { ListMode, ListType } from '../../core/service/config.service';
+import { configService } from '../../core/service/index.service';
 import { ConfigButton } from './config-widgets';
-import { ListItem } from '../../common/model/model';
+import { ListItem } from '../../core/model/model';
 
 export const ConfigListTable: React.FC<{
   items: ListItem[];

@@ -10,7 +10,7 @@ The diagrams below are rendered live from the model. To update them, run the exp
 
 [source,sh]
 ----
-cd common
+cd core
 bun run docs:export
 ----
 
@@ -34,6 +34,6 @@ Shows the high-level technical building blocks that make up the ChessBuddy syste
 plantuml::puml/structurizr-Containers.puml[]
 
 === Backend API Components
-Shows the key components within the Backend API, including shared services from the `common` library.
+Shows the key components within the Backend API, including shared services from the `core` library.
 
 plantuml::puml/structurizr-BackendComponents.puml[]

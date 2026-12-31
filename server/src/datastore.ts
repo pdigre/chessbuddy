@@ -1,5 +1,5 @@
 import { type DocumentData, Firestore, type WithFieldValue } from '@google-cloud/firestore';
-import type { REQU, RESP } from '../../common/service/connect.service';
+import type { REQU, RESP } from '../../core/service/connect.service';
 
 // Creates a client
 const firestore = new Firestore({

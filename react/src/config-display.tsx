@@ -1,9 +1,9 @@
 import React from 'react';
-import { ConfigService } from '../../common/service/config.service';
+import { ConfigService } from '../../core/service/config.service';
 import { observer } from 'mobx-react';
 import { MdRotateRight } from 'react-icons/md';
 import { ConfigBoolean, ConfigButton } from './config-widgets';
-import { renderingService } from '../../common/service/index.service';
+import { renderingService } from '../../core/service/index.service';
 
 export const ConfigDisplay = observer(({ config }: { config: ConfigService }) => {
   const item = config.display;

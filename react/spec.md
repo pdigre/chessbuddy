@@ -52,9 +52,9 @@ The application UI is composed of several key components:
 *   **Navigation:** Users can step through the move history.
 *   **Engine Analysis:** The UI displays Stockfish evaluation (CP) and best move suggestions.
 
-## 3. Integration with Common Services
+## 3. Integration with Core Services
 
-The React module relies on the `common` module for business logic.
+The React module relies on the `core` module for business logic.
 
 *   **State Management:** Uses MobX for reactive state updates from services (`playService`, `configService`, etc.).
 *   **Media:** Plays sounds and videos via `MediaService`.

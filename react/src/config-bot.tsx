@@ -1,7 +1,7 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import { ConfigService, ListType } from '../../common/service/config.service';
-import { Engines } from '../../common/model/bot';
+import { ConfigService, ListType } from '../../core/service/config.service';
+import { Engines } from '../../core/model/bot';
 import { ConfigListButtons, ConfigListTable, ConfigPopup } from './config-lists';
 import { ConfigSelect, ConfigText } from './config-widgets';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@mui/material';
 import { observer } from 'mobx-react';
-import { MediaService } from '../../common/service/media.service';
+import { MediaService } from '../../core/service/media.service';
 
 export const Mp4dialog = observer(({ mp4 }: { mp4: MediaService }) => {
   const { width, src, title, onClose } = mp4.getDialogControls();

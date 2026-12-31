@@ -1,9 +1,9 @@
 import React from 'react';
-import { DashboardService } from '../../common/service/dashboard.service';
+import { DashboardService } from '../../core/service/dashboard.service';
 import { observer } from 'mobx-react';
-import { historyService, playService } from '../../common/service/index.service';
+import { historyService, playService } from '../../core/service/index.service';
 import { PanelEdit } from './panel-edit';
-import { EditService } from '../../common/service/edit.service';
+import { EditService } from '../../core/service/edit.service';
 import { PanelLog } from './panel-log';
 import { PanelHist } from './panel-hist';
 

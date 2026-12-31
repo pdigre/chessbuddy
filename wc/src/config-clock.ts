@@ -1,7 +1,7 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ConfigService, ListType } from '../../common/service/config.service';
+import { ConfigService, ListType } from '../../core/service/config.service';
 import { TW_CSS } from './css';
 import { LIST_CSS } from './config-lists.ts';
 

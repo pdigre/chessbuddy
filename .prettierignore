@@ -3,8 +3,6 @@ build
 coverage
 dist
 node_modules
-zig-cache
-zig-out
 
 # Ignore generated files
 **/*.min.js

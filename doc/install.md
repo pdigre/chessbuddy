@@ -22,7 +22,7 @@ Chessbuddy:
 
 1. git clone https://github.com/pdigre/chessbuddy.git
 2. In VS Code, Open folder on "chessbuddy"
-3. In common run: `npm install`
+3. In core run: `npm install`
 4. In react run: `npm install`
 5. In react run: `bun install`
 6. In react run: `bun dev`

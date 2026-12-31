@@ -1,6 +1,6 @@
 #!/bin/zsh
 
-cd common
+cd core
 bun install
 cd ..
 

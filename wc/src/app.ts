@@ -10,7 +10,7 @@ import {
   dashboardService,
   historyService,
   configService,
-} from '../../common/service/index.service.ts';
+} from '../../core/service/index.service.ts';
 import { TW_CSS, MD_ICONS } from './css.ts';
 import { css } from 'lit-element';
 import { wcInit } from './wc-init.ts';

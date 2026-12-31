@@ -18,8 +18,8 @@
     "types": ["bun-types", "jest", "@testing-library/jest-dom"],
     "baseUrl": "..",
     "paths": {
-      "service/*": ["common/service/*"],
-      "model/*": ["common/model/*"]
+      "service/*": ["core/service/*"],
+      "model/*": ["core/model/*"]
     }
   },
   "include": ["src"]

@@ -11,12 +11,12 @@ workspace "ChessBuddy" "A web-based chess application." {
             spa = container "Web Frontend" "The user-facing web application that runs in the browser." "React + Web Components" "Frontend"
             api = container "Backend API" "Handles business logic, game state, and persistence." "Bun.js / TypeScript" "Backend" {
                 // --- Components ---
-                // These components are logically part of the 'common' library but are used by the API.
+                // These components are logically part of the 'core' library but are used by the API.
 
-                // This component represents the code in the 'common/model' directory.
+                // This component represents the code in the 'core/model' directory.
                 dataModelComponent = component "Data Model" "Defines core data structures (ListItem, Persist) and utility functions for property access." "TypeScript" "Model"
                 
-                // This component is inferred from 'common/service/rules.test.ts'.
+                // This component is inferred from 'core/service/rules.test.ts'.
                 rulesServiceComponent = component "Rules Service" "Encapsulates chess rules and game state validation." "TypeScript" "Service"
                 
                 // This component is inferred from 'server/src/datastore.ts' being used in 'serve.ts'.
@@ -47,7 +47,7 @@ workspace "ChessBuddy" "A web-based chess application." {
         }
         
         component chessBuddySystem.api "BackendComponents" {
-            description "A component diagram for the Backend API, showing how key components from the 'common' library are used."
+            description "A component diagram for the Backend API, showing how key components from the 'core' library are used."
             include *
             autoLayout
         }

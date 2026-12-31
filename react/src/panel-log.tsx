@@ -1,8 +1,8 @@
 import React, { MouseEvent } from 'react';
 import { observer } from 'mobx-react';
-import { dashboardService } from '../../common/service/index.service';
-import { HistoryService } from '../../common/service/history.service';
-import { PlayService } from '../../common/service/play.service';
+import { dashboardService } from '../../core/service/index.service';
+import { HistoryService } from '../../core/service/history.service';
+import { PlayService } from '../../core/service/play.service';
 import { GridWidget } from './main-widgets';
 import { action } from 'mobx';
 

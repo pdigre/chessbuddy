@@ -1,10 +1,10 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ConfigService, ListType } from '../../common/service/config.service';
+import { ConfigService, ListType } from '../../core/service/config.service';
 import { action } from 'mobx';
-import { connectService, historyService } from '../../common/service/index.service';
-import { Human } from '../../common/model/human';
+import { connectService, historyService } from '../../core/service/index.service';
+import { Human } from '../../core/model/human';
 import { TW_CSS } from './css.ts';
 import { LIST_CSS } from './config-lists.ts';
 

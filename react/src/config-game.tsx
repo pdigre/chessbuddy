@@ -1,8 +1,8 @@
 import React from 'react';
 import { MdExitToApp, MdPlayCircle, MdClear, MdEdit } from 'react-icons/md';
 import { observer } from 'mobx-react';
-import { ConfigService } from '../../common/service/config.service';
-import { playService } from '../../common/service/index.service';
+import { ConfigService } from '../../core/service/config.service';
+import { playService } from '../../core/service/index.service';
 import { ConfigButton, ConfigSelect } from './config-widgets';
 
 export const ConfigGame = observer(({ config }: { config: ConfigService }) => {

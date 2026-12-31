@@ -1,9 +1,9 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ConfigService, ListType } from '../../common/service/config.service';
-import { ConnectService } from '../../common/service/connect.service';
-import { Engines } from '../../common/model/bot';
+import { ConfigService, ListType } from '../../core/service/config.service';
+import { ConnectService } from '../../core/service/connect.service';
+import { Engines } from '../../core/model/bot';
 import { TW_CSS } from './css.ts';
 import { LIST_CSS } from './config-lists.ts';
 

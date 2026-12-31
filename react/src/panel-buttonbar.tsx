@@ -1,8 +1,8 @@
 import React, { ReactElement } from 'react';
 import { Button, ButtonGroup } from '@mui/material';
 import { observer } from 'mobx-react';
-import { playService, configService } from '../../common/service/index.service';
-import { DashboardService } from '../../common/service/dashboard.service';
+import { playService, configService } from '../../core/service/index.service';
+import { DashboardService } from '../../core/service/dashboard.service';
 import {
   MdInput,
   MdOutlineFolderOpen,
@@ -13,8 +13,8 @@ import {
   MdUndo,
   MdEdit,
 } from 'react-icons/md';
-import { HistoryService } from '../../common/service/history.service';
-import { EditService } from '../../common/service/edit.service';
+import { HistoryService } from '../../core/service/history.service';
+import { EditService } from '../../core/service/edit.service';
 import { action } from 'mobx';
 
 export const PanelButtonbar = observer(

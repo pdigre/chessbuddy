@@ -20,8 +20,8 @@ import {
   dashboardService,
   historyService,
   configService,
-} from '../../common/service/index.service';
-import type { RenderingService } from '../../common/service/rendering.service';
+} from '../../core/service/index.service';
+import type { RenderingService } from '../../core/service/rendering.service';
 
 // App Components
 import { Mp4dialog } from './mp4dialog';

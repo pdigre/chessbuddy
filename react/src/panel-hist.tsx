@@ -1,6 +1,6 @@
 import React, { MouseEvent } from 'react';
 import { observer } from 'mobx-react';
-import { HistoryService } from '../../common/service/history.service';
+import { HistoryService } from '../../core/service/history.service';
 import { GridWidget } from './main-widgets';
 import { action } from 'mobx';
 

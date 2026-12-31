@@ -13,8 +13,8 @@ export default {
   },
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
-    '^service/(.*)$': '<rootDir>/../common/service/$1',
-    '^model/(.*)$': '<rootDir>/../common/model/$1',
+    '^service/(.*)$': '<rootDir>/../core/service/$1',
+    '^model/(.*)$': '<rootDir>/../core/model/$1',
     '^(\\.{1,2}/.*)\\.js$': '$1',
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
   },

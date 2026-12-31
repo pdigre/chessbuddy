@@ -1,6 +1,6 @@
 import { verifyGoogleIdToken } from './googleAuth';
 import { saveData } from './datastore';
-import type { RESP } from '../../common/service/connect.service';
+import type { RESP } from '../../core/service/connect.service';
 
 export type Handler = (req: Request) => Promise<Response>;
 

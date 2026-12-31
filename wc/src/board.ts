@@ -1,14 +1,14 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { editService, playService, renderingService } from '../../common/service/index.service';
-import { ConfigService } from '../../common/service/config.service';
-import { EditService } from '../../common/service/edit.service';
-import { RenderingService } from '../../common/service/rendering.service';
-import { FEN } from '../../common/model/fen';
+import { editService, playService, renderingService } from '../../core/service/index.service';
+import { ConfigService } from '../../core/service/config.service';
+import { EditService } from '../../core/service/edit.service';
+import { RenderingService } from '../../core/service/rendering.service';
+import { FEN } from '../../core/model/fen';
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { property } from 'lit-element/decorators.js';
 import { observable } from 'mobx';
-import { Square } from '../../common/service/rules.service';
+import { Square } from '../../core/service/rules.service';
 import { css } from 'lit-element';
 
 export interface ChessBoardEvent {

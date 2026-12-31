@@ -9,7 +9,7 @@ import {
 } from 'react-icons/fa';
 import { MdCheck, MdDelete } from 'react-icons/md';
 import { observer } from 'mobx-react';
-import { EditService } from '../../common/service/edit.service';
+import { EditService } from '../../core/service/edit.service';
 import { action } from 'mobx';
 import { ConfigBoolean, ConfigButton } from './config-widgets';
 
