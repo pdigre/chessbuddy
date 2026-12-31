@@ -62,7 +62,7 @@ export class HistoryService {
   };
 
   getFilteredGames(name: string) {
-    return historyService.history.filter(x => {
+    return this.history.filter(x => {
       const s = x.split(';');
       return s[1] == name || s[2] == name;
     });

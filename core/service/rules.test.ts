@@ -91,7 +91,7 @@ describe('Move diff', () => {
   test('Castling black queeen', () => {
     // Simple position: black bishop on c8, target square g4 empty.
     const fen1 = 'r3k2r/8/8/8/8/8/8/R3K2R';
-    const fen2 = 'r3k2r/8/8/8/8/8/8/R1K4R';
+    const fen2 = 'r1k4r/8/8/8/8/8/8/R3K2R';
     const fen3 = '2kr3r/8/8/8/8/8/8/R3K2R';
     const move1 = RulesService.detectMove(FEN.fen2brd(fen1), FEN.fen2brd(fen2));
     expect(move1).toBe(null);
@@ -102,7 +102,7 @@ describe('Move diff', () => {
   test('Castling black king', () => {
     // Simple position: black bishop on c8, target square g4 empty.
     const fen1 = 'r3k2r/8/8/8/8/8/8/R3K2R';
-    const fen2 = 'r3k2r/8/8/8/8/8/8/R5KR';
+    const fen2 = 'r5kr/8/8/8/8/8/8/R3K2R';
     const fen3 = 'r4rk1/8/8/8/8/8/8/R3K2R';
     const move1 = RulesService.detectMove(FEN.fen2brd(fen1), FEN.fen2brd(fen2));
     expect(move1).toBe(null);

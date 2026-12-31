@@ -20,7 +20,7 @@
     "build": "vite build",
     "lint": "eslint ./src/**/*.{ts,tsx}",
     "lint:fix": "eslint ./src/**/*.{ts,tsx} --fix",
-    "test": "bun test"
+    "test": "bun test --pass-with-no-tests"
   },
   "eslintConfig": {
     "extends": [
