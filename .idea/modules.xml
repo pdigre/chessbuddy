@@ -9,7 +9,6 @@
       <module fileurl="file://$PROJECT_DIR$/server/server.iml" filepath="$PROJECT_DIR$/server/server.iml" />
       <module fileurl="file://$PROJECT_DIR$/tools/tools.iml" filepath="$PROJECT_DIR$/tools/tools.iml" />
       <module fileurl="file://$PROJECT_DIR$/wc/wc.iml" filepath="$PROJECT_DIR$/wc/wc.iml" />
-      <module fileurl="file://$PROJECT_DIR$/zig/zig.iml" filepath="$PROJECT_DIR$/zig/zig.iml" />
     </modules>
   </component>
 </project>

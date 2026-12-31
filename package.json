@@ -7,8 +7,7 @@
     "react",
     "server",
     "tools",
-    "wc",
-    "zig"
+    "wc"
   ],
   "scripts": {
     "format": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,html,css,scss}\"",
