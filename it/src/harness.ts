@@ -6,6 +6,7 @@ import {
   clockService,
   configService,
   dashboardService,
+  eboardService,
   editService,
   historyService,
   mediaService,
@@ -63,6 +64,8 @@ export function createCoreHarness() {
     analyzerService.helperBot.instance = undefined;
 
     clockService.reset();
+    eboardService.reset();
+    eboardService.slideDelayMs = 1000;
     mediaService.onClose();
     messageService.show = false;
     messageService.title = undefined;
@@ -164,6 +167,7 @@ export function createCoreHarness() {
       disposers.splice(0).forEach(d => d());
       cleanups.splice(0).forEach(fn => fn());
       dashboardService.clearUndoTimer();
+      eboardService.reset();
     },
   };
 }
