@@ -1,10 +1,8 @@
 import { BT } from '../model/bt';
-import { configService, mediaService, playService } from './index.service';
-import { SQUARES } from 'chess.js';
+import { configService, eboardService } from './index.service';
 
 import { FEN } from '../model/fen';
 import { decodeHex } from './chessnut.util';
-import { EboardService } from './eboard.service';
 
 const CN1 = '1b7e8261-2877-41c3-b46e-cf057c562023';
 const CN2 = '1b7e8271-2877-41c3-b46e-cf057c562023';
@@ -70,11 +68,6 @@ export class BluetoothService {
   private disconnectHandler?: () => void;
   private writeChar: BluetoothRemoteGATTCharacteristic | null = null;
 
-  // Track last full board string (a8..h1) for move detection.
-  private lastBrd: string | null = null;
-  private lastMove: string | null = null;
-  private botBrd: string | null = null;
-
   addBT = () => {
     addBtDevice();
   };
@@ -103,7 +96,7 @@ export class BluetoothService {
       }
       this.activeDevice = null;
       this.disconnectHandler = undefined;
-      this.lastBrd = null;
+      eboardService.reset();
 
       console.log('Bluetooth: disconnected');
     } catch (e) {
@@ -316,43 +309,7 @@ export class BluetoothService {
           //          console.log('Bluetooth: board data: ' + hex);
           const brd = decodeHex(hex);
           if (brd) {
-            if (brd !== this.lastBrd) {
-              console.log('Bluetooth: Board: ' + FEN.brd2fen(brd) + ' "' + brd + '"');
-              if (brd === FEN.fen2brd(FEN.NEW_GAME)) {
-                // Reset if starting position
-                console.log('BLE: Board starting pos ');
-                playService.resetGameAction();
-                this.clearLeds();
-              }
-              if (brd === this.botBrd) {
-                // Check if updated according to Bot
-                console.log('BLE: Updated BOT position ');
-                this.lastMove = brd;
-                this.clearLeds();
-                this.botBrd = null;
-                mediaService.soundClick();
-              } else if (this.lastMove) {
-                // New human move
-                const move = EboardService.detectMove(this.lastMove, brd);
-                if (move && this.botBrd === null) {
-                  this.lastMove = brd;
-                  console.log('Bluetooth: Move: ' + SQUARES[move[0]] + ' ' + SQUARES[move[1]]);
-                  // signal move to Chessnut
-
-                  let isLegalMove = playService.pieceMoveAction(SQUARES[move[0]], SQUARES[move[1]]);
-                  if (isLegalMove) {
-                    this.moveLeds(move).then(() => {
-                      this.beep(MoveClick);
-                    });
-                  } else {
-                    this.beep(TinyClick);
-                  }
-                }
-              } else {
-                this.lastMove = brd;
-              }
-              this.lastBrd = brd;
-            }
+            eboardService.onBoardUpdate(brd);
           } else {
             console.log('Bluetooth: could not decode frame ');
           }
@@ -447,14 +404,7 @@ export class BluetoothService {
   };
 
   copyBoard = () => {
-    if (this.lastBrd) {
-      const fen = playService.fen;
-      const i = fen.indexOf(' ');
-      playService.fen = FEN.brd2fen(this.lastBrd) + fen.substring(i);
-      this.clearLeds();
-      this.lastMove = null;
-      this.lastBrd = null;
-    }
+    eboardService.copyBoard();
   };
 
   private async setLeds(grid: number[], label: string) {
@@ -489,15 +439,25 @@ export class BluetoothService {
     }
   };
 
+  signalMove = (move: number[]) => {
+    this.moveLeds(move).then(() => {
+      this.beep(MoveClick);
+    });
+  };
+
+  signalIllegal = () => {
+    this.beep(TinyClick);
+  };
+
   botMove = async (fen: string, from: number, to: number) => {
-    this.botBrd = FEN.fen2brd(fen);
+    eboardService.setExpectedBoard(FEN.fen2brd(fen));
     await this.moveLeds([from, to]).then(() => {
       this.beep(BotClick);
     });
   };
 
   humanMove = async (fen: string, from: number, to: number) => {
-    this.botBrd = FEN.fen2brd(fen);
+    eboardService.setExpectedBoard(FEN.fen2brd(fen));
     await this.moveLeds([from, to]).then(() => {
       this.beep(BotClick);
     });

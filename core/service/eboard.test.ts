@@ -1,4 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
+import './index.service';
 import { EboardService } from './eboard.service';
 import { FEN } from '../model/fen';
 import { SQUARES } from 'chess.js';
@@ -88,5 +89,43 @@ describe('Move diff', () => {
     expect(move1).toBe(null);
     const move2 = EboardService.detectMove(FEN.fen2brd(fen1), FEN.fen2brd(fen3));
     expect(move2string(move2)).toBe('e8 g8');
+  });
+});
+
+describe('Slide continuation detection', () => {
+  const sq = (name: (typeof SQUARES)[number]) => SQUARES.indexOf(name);
+
+  test('white pawn initial 1-step can continue to 2-step, 2-step cannot', () => {
+    expect(EboardService.canContinueSlide(FEN.NEW_GAME, sq('e2'), sq('e3'))).toBe(true);
+    expect(EboardService.canContinueSlide(FEN.NEW_GAME, sq('e2'), sq('e4'))).toBe(false);
+  });
+
+  test('white pawn 1-step cannot continue when 2-step square is blocked', () => {
+    const fen = 'rnbqkbnr/pppp1ppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    expect(EboardService.canContinueSlide(fen, sq('e2'), sq('e3'))).toBe(false);
+  });
+
+  test('black pawn initial 1-step can continue to 2-step, 2-step cannot', () => {
+    const fen = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+    expect(EboardService.canContinueSlide(fen, sq('e7'), sq('e6'))).toBe(true);
+    expect(EboardService.canContinueSlide(fen, sq('e7'), sq('e5'))).toBe(false);
+  });
+
+  test('rook slide can continue along open file until last legal square', () => {
+    const fen = '4k3/8/8/p7/8/8/8/R3K3 w Q - 0 1';
+    expect(EboardService.canContinueSlide(fen, sq('a1'), sq('a2'))).toBe(true);
+    expect(EboardService.canContinueSlide(fen, sq('a1'), sq('a4'))).toBe(true);
+    // Capture on a5 is the farthest legal square on the a-file
+    expect(EboardService.canContinueSlide(fen, sq('a1'), sq('a5'))).toBe(false);
+  });
+
+  test('king 1-step can continue when castling in that direction is legal', () => {
+    const fen = '4k3/8/8/8/8/8/8/4K2R w K - 0 1';
+    expect(EboardService.canContinueSlide(fen, sq('e1'), sq('f1'))).toBe(true);
+    expect(EboardService.canContinueSlide(fen, sq('e1'), sq('d1'))).toBe(false);
+  });
+
+  test('knight move never continues sliding', () => {
+    expect(EboardService.canContinueSlide(FEN.NEW_GAME, sq('g1'), sq('f3'))).toBe(false);
   });
 });
