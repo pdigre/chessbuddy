@@ -101,7 +101,6 @@ export class RenderingService extends Render {
   static readonly DEFAULT = RenderingService.IPAD_H_PWA;
 
   private env: ScreenEnvironment;
-  private userSelectedScreen = false;
 
   iPad = false;
   screenMode: ScreenMode = 'full';
@@ -149,7 +148,6 @@ export class RenderingService extends Render {
 
     if (resetMode || !this.canCycleScreen) {
       // On initial load, or on mobile/unrecognized devices or small windows, follow detected mode
-      this.userSelectedScreen = false;
       this.screenMode = detectDefaultScreenMode(this.env);
     }
 
@@ -216,13 +214,11 @@ export class RenderingService extends Render {
   }
 
   cycleScreenAction = action(() => {
-    this.userSelectedScreen = true;
     this.screenMode = nextScreenMode(this.screenMode);
     this.recomputeLayout();
   });
 
   setScreenModeAction = action((mode: ScreenMode) => {
-    this.userSelectedScreen = true;
     this.screenMode = mode;
     this.recomputeLayout();
   });
