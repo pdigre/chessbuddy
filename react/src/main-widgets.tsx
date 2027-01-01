@@ -27,7 +27,7 @@ export const GridWidget = (props: {
   });
 
   return (
-    <div className="m-0 p-0 w-full overflow-auto" ref={scrollRef}>
+    <div className="m-0 p-0 w-full h-full overflow-auto" ref={scrollRef}>
       <table
         className="m-0 table-fixed w-full"
         onTouchStart={onTouchStartAction}

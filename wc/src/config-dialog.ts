@@ -13,14 +13,16 @@ export class ConfigDialog extends MobxLitElement {
   static styles = [
     css`
       md\-dialog {
-        min-width: 800px;
-        min-height: 600px;
+        width: min(800px, 95vw);
+        min-width: 0;
+        max-width: 95vw;
+        min-height: min(600px, 85vh);
         --md-dialog-container-color: var(--background-color);
       }
       md\-tabs {
         min-height: 90px;
-        max-width: 760px;
-        overflow: clip;
+        max-width: 100%;
+        overflow-x: auto;
       }
 
       md\-primary-tab {

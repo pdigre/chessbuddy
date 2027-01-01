@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { editService, playService, renderingService } from '../../core/service/index.service';
+import { editService, playService } from '../../core/service/index.service';
 import { ConfigService } from '../../core/service/config.service';
 import { EditService } from '../../core/service/edit.service';
 import { RenderingService } from '../../core/service/rendering.service';
@@ -28,7 +28,7 @@ export class Board extends MobxLitElement {
   config!: ConfigService;
 
   xy2square(x: number, y: number) {
-    const w = renderingService.boardWidth;
+    const w = this.rendering.boardWidth;
     const s = 'abcdefgh'.charAt((x * 8) / w) + '87654321'.charAt((y * 8) / w);
     console.log('click ' + s);
     return s as Square;
@@ -87,7 +87,7 @@ export class Board extends MobxLitElement {
       const boardFrom = this.xy2square(e.offsetX, e.offsetY);
       return editService.showEdit || playService.pieceStartAction(b2sq(boardFrom));
     };
-    const h = renderingService.getSize().height - 64;
+    const h = this.rendering.boardWidth;
     const STYLE = css`
       width: ${h}px;
       height: ${h}px;

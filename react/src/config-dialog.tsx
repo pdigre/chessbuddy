@@ -1,6 +1,6 @@
 import React, { ChangeEvent, MouseEvent, ReactElement } from 'react';
 import { Box, Dialog, Tab, Tabs } from '@mui/material';
-import { connectService } from '../../core/service/index.service';
+import { connectService, renderingService } from '../../core/service/index.service';
 import { observer } from 'mobx-react';
 import { ConfigService } from '../../core/service/config.service';
 import { FaChess, FaClock, FaConnectdevelop, FaRobot } from 'react-icons/fa';
@@ -43,7 +43,8 @@ export const ConfigDialog = observer(({ config }: { config: ConfigService }) => 
         value={config.showTab}
         onChange={handleChange}
         aria-label="Settings"
-        variant="fullWidth">
+        variant={renderingService.width < 600 ? 'scrollable' : 'fullWidth'}
+        scrollButtons="auto">
         <Tab
           component="a"
           onClick={prevent}

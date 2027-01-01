@@ -18,12 +18,18 @@ export class CP extends MobxLitElement {
   rendering!: RenderingService;
   static styles = [
     css`
+      :host {
+        display: block;
+        width: 24px;
+        height: 100%;
+        flex-shrink: 0;
+      }
       div {
-        width: 32px;
+        width: 24px;
+        height: 100%;
       }
       span {
         writing-mode: vertical-lr;
-        margin-right: 0.5rem;
       }
       .black {
         color: white;
@@ -64,9 +70,17 @@ export class PlayerInfoBar extends MobxLitElement {
   play!: PlayService;
   static styles = [
     css`
+      :host {
+        display: block;
+        width: 100%;
+      }
       p {
         height: 31px;
         padding: 1px 5px 1px 5px;
+        box-sizing: border-box;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     `,
     TW_CSS,
