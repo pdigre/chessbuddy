@@ -15,6 +15,7 @@ build
 /assets/
 /core/tmp_decode_debug.ts
 /core/bun.lock
+/it/bun.lock
 /react/package-lock.json
 /react/bun.lock
 /server/.env

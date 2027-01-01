@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": [
     "core",
+    "it",
     "react",
     "server",
     "tools",
@@ -13,7 +14,8 @@
     "format:fix": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,html,css,scss}\"",
     "lint": "bun run --filter '*' lint",
     "lint:fix": "bun run --filter '*' lint:fix",
-    "test": "bun run --filter '*' test"
+    "test": "bun run --filter '*' test",
+    "test:it": "bun run --filter chessbuddy_it test"
   },
   "devDependencies": {
     "prettier": "3.6.2"

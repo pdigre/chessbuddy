@@ -26,6 +26,7 @@ export class MediaService {
   }
 
   playSound(name: string) {
+    if (typeof Audio === 'undefined') return;
     const sound = this.sounds.get(name);
     if (sound) new Audio(sound).play().then();
   }
@@ -48,7 +49,7 @@ export class MediaService {
     this.show = true;
     this.title = title;
     this.msg = emo;
-    window.setTimeout(this.onClose, Math.max(emo.length ?? 3, 2) * 1000);
+    setTimeout(this.onClose, Math.max(emo.length ?? 3, 2) * 1000);
   }
 
   playWinner() {
