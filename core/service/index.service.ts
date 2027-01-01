@@ -1,6 +1,7 @@
 import { ConfigService } from './config.service';
 import { AnalyzerService } from './analyzer.service';
 import { BluetoothService } from './bluetooth.service';
+import { EboardService } from './eboard.service';
 import { BotService } from './bot.service';
 import { RulesService } from './rules.service';
 import { ConnectService } from './connect.service';
@@ -31,4 +32,5 @@ export const editService = new EditService();
 export const analyzerService = new AnalyzerService();
 export const renderingService = new RenderingService();
 export const bluetoothService = new BluetoothService();
+export const eboardService = new EboardService();
 export const clockService = new ClockService();
