@@ -2,6 +2,9 @@ import { Chess, SQUARES } from 'chess.js';
 import { FEN } from '../model/fen';
 import { bluetoothService, mediaService, playService } from './index.service';
 
+export type PromotionPiece = 'b' | 'n' | 'r' | 'q';
+export type DetectedMove = [number, number] | [number, number, PromotionPiece];
+
 export class EboardService {
   /** Minimum stable duration (ms) before committing a move that can still slide further. */
   slideDelayMs = 1000;
@@ -11,7 +14,7 @@ export class EboardService {
   private lastMove: string | null = null;
   private botBrd: string | null = null;
   private slideTimer?: ReturnType<typeof setTimeout>;
-  private pendingMove: { move: [number, number]; brd: string } | null = null;
+  private pendingMove: { move: DetectedMove; brd: string } | null = null;
 
   reset() {
     this.clearPendingMove();
@@ -112,14 +115,15 @@ export class EboardService {
     this.commitMove(move, brd);
   }
 
-  private commitMove(move: [number, number], brd: string) {
+  private commitMove(move: DetectedMove, brd: string) {
     this.clearPendingMove();
     this.lastMove = brd;
-    console.log('Bluetooth: Move: ' + SQUARES[move[0]] + ' ' + SQUARES[move[1]]);
+    const promoSuffix = move[2] ? '=' + move[2].toUpperCase() : '';
+    console.log('Bluetooth: Move: ' + SQUARES[move[0]] + ' ' + SQUARES[move[1]] + promoSuffix);
 
-    const isLegalMove = playService.pieceMoveAction(SQUARES[move[0]], SQUARES[move[1]]);
+    const isLegalMove = playService.pieceMoveAction(SQUARES[move[0]], SQUARES[move[1]], move[2]);
     if (isLegalMove) {
-      bluetoothService.signalMove(move);
+      bluetoothService.signalMove([move[0], move[1]]);
     } else {
       bluetoothService.signalIllegal();
     }
@@ -182,42 +186,63 @@ export class EboardService {
 
   /**
    * Detect if a move is legal and finished.
-   * Castling and promotion are typical moves that require more than one piece to be moved
+   * Castling, promotion, and en passant require more than one piece change on the board,
    * same thing with killing pieces.
    * We may need to distinguish sliding moves and allow a timer for completing them.
    */
-  static detectMove(brd1: string, brd2: string): [number, number] | null {
-    let from = -1;
+  static detectMove(brd1: string, brd2: string): DetectedMove | null {
+    const vacated: number[] = [];
     for (let i = 0; i < 64; i++) {
       const c1 = brd1.charAt(i);
       const c2 = brd2.charAt(i);
       if (c2 == ' ' && c1 != ' ') {
-        if (from == -1 || c1.toUpperCase() == 'K') {
-          // Castling - keep king move
-          from = i;
-        }
+        vacated.push(i);
       }
     }
-    if (from == -1) {
+    if (vacated.length == 0) {
       return null;
     }
+
+    // Castling - keep king move when both king and rook squares are vacated.
+    let from = vacated.find(i => brd1.charAt(i).toUpperCase() == 'K') ?? vacated[0];
+
+    // Multi-vacate moves without a king (e.g. en passant): pick the vacated square
+    // whose piece landed on a destination square.
+    if (vacated.length > 1 && brd1.charAt(from).toUpperCase() != 'K') {
+      const match = vacated.find(v => {
+        const piece = brd1.charAt(v);
+        for (let i = 0; i < 64; i++) {
+          if (brd1.charAt(i) != brd2.charAt(i) && brd2.charAt(i) == piece) {
+            return true;
+          }
+        }
+        return false;
+      });
+      if (match !== undefined) {
+        from = match;
+      }
+    }
+
     let to = -1;
+    let promotion: PromotionPiece | undefined;
+    const src = brd1.charAt(from);
     for (let i = 0; i < 64; i++) {
       const c1 = brd1.charAt(i);
       const c2 = brd2.charAt(i);
       if (c1 != c2) {
         // Piece different
-        const src = brd1.charAt(from);
         // Check incomplete
         if (src == 'P' && i < 8) {
           // Promotion white
           if (c2 == 'Q' || c2 == 'R' || c2 == 'B' || c2 == 'N') {
             to = i;
+            promotion = c2.toLowerCase() as PromotionPiece;
           }
         } else if (src == 'p' && i > 55) {
           // Promotion black
           if (c2 == 'q' || c2 == 'r' || c2 == 'b' || c2 == 'n') {
             to = i;
+            promotion = c2 as PromotionPiece;
           }
         } else if (src == 'K' && from == 60 && (i == 58 || i == 62)) {
           // Castling white
@@ -236,11 +261,43 @@ export class EboardService {
             to = i;
           }
         } else if (c2 == src) {
+          // En passant: diagonal pawn move onto an empty square is incomplete until the
+          // adjacent enemy pawn is also removed from the board.
+          if (EboardService.isIncompleteEnPassant(src, from, i, brd1, brd2)) {
+            continue;
+          }
           // Simple move to
           to = i;
         }
       }
     }
-    return to == -1 ? null : [from, to];
+    if (to == -1) {
+      return null;
+    }
+    return promotion ? [from, to, promotion] : [from, to];
+  }
+
+  private static isIncompleteEnPassant(
+    src: string,
+    from: number,
+    to: number,
+    brd1: string,
+    brd2: string
+  ): boolean {
+    if (src != 'P' && src != 'p') return false;
+    if (brd1.charAt(to) != ' ') return false;
+
+    const fromRow = Math.floor(from / 8);
+    const fromCol = from % 8;
+    const toRow = Math.floor(to / 8);
+    const toCol = to % 8;
+    const expectedDRow = src == 'P' ? -1 : 1;
+    if (toRow - fromRow != expectedDRow || Math.abs(toCol - fromCol) != 1) {
+      return false;
+    }
+
+    const capturedSq = fromRow * 8 + toCol;
+    const enemyPawn = src == 'P' ? 'p' : 'P';
+    return brd1.charAt(capturedSq) == enemyPawn && brd2.charAt(capturedSq) == enemyPawn;
   }
 }

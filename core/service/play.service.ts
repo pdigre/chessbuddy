@@ -296,7 +296,7 @@ export class PlayService extends Play {
     return false;
   };
 
-  pieceMoveAction = (from: chezz.Square, to: chezz.Square) => {
+  pieceMoveAction = (from: chezz.Square, to: chezz.Square, promotion?: 'b' | 'n' | 'r' | 'q') => {
     if (
       analyzerService.help.length > 1 &&
       analyzerService.help[0] == to &&
@@ -306,20 +306,20 @@ export class PlayService extends Play {
     }
     dashboardService.startUndoTimer(this.log.length);
     const state = this.log.length;
-    this.move(from, to, true);
+    this.move(from, to, true, promotion);
     const isOk = state != this.log.length;
     isOk ? mediaService.soundMove() : mediaService.soundError();
     return isOk;
   };
 
-  move(from: chezz.Square, to: chezz.Square, isHuman: boolean) {
-    const move = rulesService.move(this.fen, from, to);
+  move(from: chezz.Square, to: chezz.Square, isHuman: boolean, promotion?: 'b' | 'n' | 'r' | 'q') {
+    const move = rulesService.move(this.fen, from, to, promotion);
     if (!move) {
       return;
     }
     if (this.isPlaying || isHuman) {
       const action = move[1];
-      if (action.promotion && isHuman) {
+      if (action.promotion && isHuman && !promotion) {
         messageService.standard('promotion', promo => {
           const move = rulesService.move(this.fen, from, to, promo as 'b' | 'q' | 'n' | 'r');
           if (move != null) {
