@@ -9,12 +9,12 @@ import { RenderingService } from '../../core/service/rendering.service';
 export const CP = observer(
   ({ analyzer, rendering }: { analyzer: AnalyzerService; rendering: RenderingService }) => {
     if (!rendering.showCP) {
-      return <div className="w-6 h-full flex flex-col flex-grow"></div>;
+      return <div className="w-6 shrink-0 h-full flex flex-col"></div>;
     }
     const { txt, blackTop, h1, h2 } = analyzer.getCpInfo();
     const coloring = (black: boolean) => (black ? 'bg-black text-white' : 'bg-white text-black');
     return (
-      <div className="w-6 h-full flex flex-col flex-grow [&>div]:[writing-mode:vertical-lr] [&>div]:text-center">
+      <div className="w-6 shrink-0 h-full flex flex-col [&>div]:[writing-mode:vertical-lr] [&>div]:text-center">
         <div className={coloring(!blackTop)} style={{ height: h1 }}>
           {txt}
         </div>
@@ -33,7 +33,11 @@ export const FenInfo = observer(({ play }: { play: PlayService }) => {
 export const PlayerInfoBar = observer(({ isTop, play }: { isTop: boolean; play: PlayService }) => {
   const { other, label, showTicker, banner, isTextRight } = play.getPlayerInfo(isTop);
   return (
-    <p className={'h-[31px] text-xl dark:text-white m-0 p-1' + (isTextRight ? ' text-right' : '')}>
+    <p
+      className={
+        'w-full h-[31px] text-xl dark:text-white m-0 p-1 truncate' +
+        (isTextRight ? ' text-right' : '')
+      }>
       {label} &lt;
       {showTicker ? <Ticker clock={clockService} /> : other} &gt;
       {banner}

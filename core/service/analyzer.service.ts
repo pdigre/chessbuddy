@@ -132,9 +132,11 @@ export class AnalyzerService {
     const blackTop = renderingService.rotation > 1;
     const cp2 = isNaN(cp) ? 10000 : Math.abs(cp);
     const whiteLead = cp > 0;
-    const h = renderingService.height - 150;
+    const totalHeight = renderingService.cpHeight;
+    const minBand = Math.min(75, Math.floor(totalHeight / 4));
+    const h = Math.max(0, totalHeight - minBand * 2);
     const x = Math.min(h, cp2);
-    const s = (h - x) / 2 + 75;
+    const s = (h - x) / 2 + minBand;
     const isW = whiteLead != blackTop;
     return {
       txt: `cp ${cp2} ${whiteLead ? 'white' : 'black'}`,

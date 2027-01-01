@@ -16,8 +16,20 @@ export class Panel extends MobxLitElement {
 
   static styles = [
     css`
+      :host {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
       .hidden {
         display: none;
+      }
+      .panel-body {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
       }
       md\-primary-tab {
         --menu-color: color-mix(in oklch, transparent, var(--menu-fg-color) 95%);
@@ -61,9 +73,9 @@ export class Panel extends MobxLitElement {
         </md-primary-tab>
       </md-tabs>
       <div><slot name="top"></slot></div>
-      <div class=${show('log')}><slot name="log"></slot></div>
-      <div class=${show('hist')}><slot name="hist"></slot></div>
-      <div class=${show('edit')}><slot name="edit"></slot></div>
+      <div class="panel-body ${show('log')}"><slot name="log"></slot></div>
+      <div class="panel-body ${show('hist')}"><slot name="hist"></slot></div>
+      <div class="panel-body ${show('edit')}"><slot name="edit"></slot></div>
     `;
   }
 }
