@@ -33,13 +33,13 @@ export class RenderingService extends Render {
     this.rotation = (Number.isInteger(num) ? num + 1 : 0) % 4;
   });
 
-  private refreshTimer: TimerHandler = () => {
+  private refreshTimer = action(() => {
     this.showBlank = false;
-  };
+  });
 
   startRefreshTimer() {
     this.showBlank = true;
-    window.setTimeout(this.refreshTimer, 100);
+    setTimeout(this.refreshTimer, 100);
   }
 
   storeDeviceInfo() {

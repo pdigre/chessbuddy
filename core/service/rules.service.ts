@@ -26,6 +26,9 @@ export class RulesService {
   };
 
   newFen: (fen: string, san: string) => string = (fen, san) => {
+    if (!san || san == '1-0' || san == '0-1' || san == '1/2-1/2') {
+      return fen;
+    }
     const game = new Chess(fen);
     game.move(san);
     return game.fen();
@@ -33,9 +36,12 @@ export class RulesService {
 
   replay = (moves: string[], to?: number): Fen => {
     const game = new Chess(FEN.NEW_GAME);
-    const n = to != undefined ? to : moves.length;
-    for (let i = 0; i <= n; i++) {
-      game.move(moves[i]);
+    const max = Math.min(to != undefined ? to + 1 : moves.length, moves.length);
+    for (let i = 0; i < max; i++) {
+      const san = moves[i];
+      if (san && san != '1-0' && san != '0-1' && san != '1/2-1/2') {
+        game.move(san);
+      }
     }
     return game.fen();
   };
