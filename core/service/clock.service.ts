@@ -1,6 +1,5 @@
 import { action, computed, makeObservable, observable } from 'mobx';
 import { bluetoothService, mediaService, playService } from './index.service';
-import { OutOfTime, TimeClick } from './bluetooth.service.ts';
 
 export class ClockService {
   elapsed = 0;
@@ -32,12 +31,12 @@ export class ClockService {
     if (remains < 0) {
       // Finished - out of time
       mediaService.soundError();
-      bluetoothService.beep(OutOfTime);
+      bluetoothService.beep('outOfTime');
       playService.outOfTime();
     } else if (remains < 11) {
       // Warning running out of time
       mediaService.soundClick();
-      bluetoothService.beep(TimeClick);
+      bluetoothService.beep('timeWarning');
     }
     return toMMSS(allowed - current);
   }

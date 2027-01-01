@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, jest, spyOn, test } from 'bun:
 import { SQUARES, type Square } from 'chess.js';
 import { runInAction } from 'mobx';
 import { FEN } from '../../core/model/fen';
+import type { BleBoardDriver, EboardCue } from '../../core/service/ble.driver';
 import {
   bluetoothService,
   configService,
@@ -258,5 +259,110 @@ describe('Eboard sliding move integration', () => {
     expect(playService.log).toEqual(['e4', 'e5', 'd4']);
 
     botMoveSpy.mockRestore();
+  });
+
+  test('custom BleBoardDriver integrates with BluetoothService discovery, sliding moves, and LED/beep cues', async () => {
+    const shownMoves: Array<[number, number]> = [];
+    const beeps: EboardCue[] = [];
+    let clearCount = 0;
+    let detached = false;
+    let emitBoard: ((brd: string) => void) | undefined;
+
+    const customDriver: BleBoardDriver = {
+      id: 'fake-pegasus',
+      filters: [{ namePrefix: 'FakePegasus' }],
+      optionalServices: ['00001800-0000-1000-8000-00805f9b34fb'],
+      matches: device => (device.name || '').startsWith('FakePegasus'),
+      async attach(_server, onBoard) {
+        emitBoard = onBoard;
+      },
+      async detach() {
+        detached = true;
+        emitBoard = undefined;
+      },
+      async showMove(from, to) {
+        shownMoves.push([from, to]);
+      },
+      async clearLeds() {
+        clearCount++;
+      },
+      async beep(cue) {
+        beeps.push(cue);
+      },
+    };
+
+    let requestedOptions: RequestDeviceOptions | undefined;
+    const fakeServer = {} as BluetoothRemoteGATTServer;
+    const fakeDevice = {
+      id: 'fake-1',
+      name: 'FakePegasus 01',
+      gatt: {
+        connected: false,
+        connect: async () => fakeServer,
+        disconnect: () => {},
+      },
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    } as unknown as BluetoothDevice;
+
+    const prevNavigator = globalThis.navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        bluetooth: {
+          getDevices: async () => [],
+          requestDevice: async (opts: RequestDeviceOptions) => {
+            requestedOptions = opts;
+            return fakeDevice;
+          },
+        },
+      },
+    });
+
+    const prevSettle = bluetoothService.connectSettleMs;
+    bluetoothService.connectSettleMs = 0;
+    bluetoothService.registerDriver(customDriver);
+
+    try {
+      await bluetoothService.connect();
+
+      // Discovery merged filters from both default ChessnutDriver and customDriver
+      expect(requestedOptions && 'filters' in requestedOptions).toBe(true);
+      const filters = (requestedOptions as { filters: BluetoothLEScanFilter[] }).filters;
+      expect(filters).toEqual(
+        expect.arrayContaining([{ namePrefix: 'Chessnut' }, { namePrefix: 'FakePegasus' }])
+      );
+      expect(bluetoothService.getActiveDriver()?.id).toBe('fake-pegasus');
+
+      const startBrd = FEN.fen2brd(FEN.NEW_GAME);
+      emitBoard!(startBrd);
+      expect(clearCount).toBe(1);
+
+      // Fast slide e2 -> e3 -> e4 through the custom driver
+      emitBoard!(movePieceOnBoard(startBrd, 'e2', 'e3'));
+      jest.advanceTimersByTime(250);
+      expect(playService.log).toEqual([]);
+      expect(shownMoves).toEqual([]);
+
+      emitBoard!(movePieceOnBoard(startBrd, 'e2', 'e4'));
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(playService.log).toEqual(['e4']);
+      expect(shownMoves).toEqual([[SQUARES.indexOf('e2'), SQUARES.indexOf('e4')]]);
+      expect(beeps).toEqual(['move']);
+
+      await bluetoothService.disconnect();
+      expect(detached).toBe(true);
+      expect(bluetoothService.getActiveDriver()).toBeNull();
+    } finally {
+      await bluetoothService.disconnect();
+      bluetoothService.unregisterDriver(customDriver.id);
+      bluetoothService.connectSettleMs = prevSettle;
+      Object.defineProperty(globalThis, 'navigator', {
+        configurable: true,
+        value: prevNavigator,
+      });
+    }
   });
 });
