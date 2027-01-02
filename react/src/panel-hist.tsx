@@ -2,16 +2,17 @@ import React, { MouseEvent } from 'react';
 import { observer } from 'mobx-react';
 import { HistoryService } from '../../core/service/history.service';
 import { GridWidget } from './main-widgets';
-import { action } from 'mobx';
 
 export const PanelHist = observer(({ history }: { history: HistoryService }) => {
-  const historyClick = action((event: MouseEvent<HTMLTableElement>) => {
+  const historyClick = (event: MouseEvent<HTMLTableElement>) => {
     event.preventDefault();
     const id = Number.parseInt(
       ((event.target as HTMLTableCellElement).parentNode as HTMLTableRowElement).id
     );
-    history.setMarkHist(id === history.markHist ? -1 : id);
-  });
+    if (!Number.isNaN(id)) {
+      history.toggleMarkHistAction(id);
+    }
+  };
 
   const tableRows = history.getGames().map((row, iRow) => {
     const { time, win, c1, c2 } = row;
@@ -30,7 +31,7 @@ export const PanelHist = observer(({ history }: { history: HistoryService }) => 
   });
 
   return (
-    <GridWidget onClickAction={historyClick} scroll={history.markHist === -1}>
+    <GridWidget onClickAction={historyClick} scroll={history.shouldAutoScroll}>
       {tableRows}
     </GridWidget>
   );

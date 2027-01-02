@@ -1,4 +1,4 @@
-import React, { JSX, MouseEvent, useState } from 'react';
+import React, { JSX } from 'react';
 import {
   Dialog,
   DialogActions,
@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from '@mui/material';
 import { observer } from 'mobx-react';
-import { CALLBACK, MessageService, messageType } from '../../core/service/message.service';
+import { MessageContent, MessageIcon, MessageService } from '../../core/service/message.service';
 import {
   FaChessQueen,
   FaChessRook,
@@ -17,131 +17,71 @@ import {
   FaRegHandshake,
 } from 'react-icons/fa';
 import { MdCheck, MdCancel } from 'react-icons/md';
-import { configService } from '../../core/service/index.service';
 import { ConfigButton } from './config-widgets';
 
-const msgHolder: {
-  title: string;
-  msg: string;
-  buttons: ButtonType[];
-  callback?: CALLBACK;
-} = {
-  title: '',
-  msg: '',
-  buttons: [],
-};
-export const MessageDialog = observer(({ message }: { message: MessageService }) => {
-  const [show, setShow] = useState(false);
-  const func = (msgtype: messageType) => {
-    msgHolder.title = msgtype.title;
-    msgHolder.msg = msgtype.msg;
-    msgHolder.buttons = getButtons(msgtype.name);
-    msgHolder.callback = msgtype.callback;
-    setShow(true);
-  };
-  message.initialize(func);
-  const closeFunc = (e: MouseEvent) => {
-    if (msgHolder.callback) {
-      msgHolder.callback((e.target as HTMLButtonElement).innerHTML);
-    }
-    setShow(false);
-  };
-
-  return (
-    <Dialog
-      aria-labelledby="message"
-      open={show}
-      onClose={closeFunc}
-      className="text-center text-lg">
-      <DialogTitle id="message">{msgHolder.title}</DialogTitle>
-      <DialogContent>
-        <DialogContentText>{getMsg(msgHolder.msg)}</DialogContentText>
-      </DialogContent>
-      <DialogActions>
-        {msgHolder.buttons?.map(x => (
-          <ConfigButton key={x.label} onClick={closeFunc} label={x.label} icon={x.icon} />
-        ))}
-      </DialogActions>
-    </Dialog>
-  );
-});
-
-function getButtons(name: string): ButtonType[] {
-  switch (name) {
-    case 'about':
-    case 'load':
-      return [{ name: 'ok', label: 'Ok' }];
-    case 'undo':
-    case 'revert':
-      return [
-        { name: 'y', label: 'Yes', icon: <MdCheck /> },
-        { name: 'n', label: 'No', icon: <MdCancel /> },
-      ];
-    case 'promotion':
-      return [
-        { name: 'q', label: 'Queen', icon: <FaChessQueen /> },
-        { name: 'r', label: 'Rook', icon: <FaChessRook /> },
-        { name: 'n', label: 'Knight', icon: <FaChessKnight /> },
-        { name: 'b', label: 'Bishop', icon: <FaChessBishop /> },
-      ];
-    case 'end':
-      const white = configService.game.white.split(' ')[0];
-      const black = configService.game.black.split(' ')[0];
-      return [
-        {
-          name: 'w',
-          label: white,
-          icon: <FaChessKing className="text-white" />,
-        },
-        { name: 'draw', label: 'Draw', icon: <FaRegHandshake /> },
-        {
-          name: 'b',
-          label: black,
-          icon: <FaChessKing className="text-black" />,
-        },
-      ];
-    default:
-      return [];
-  }
-}
-
-type ButtonType = {
-  name: string;
-  label: string;
-  icon?: JSX.Element;
+const ICONS: Record<MessageIcon, JSX.Element> = {
+  check: <MdCheck />,
+  cancel: <MdCancel />,
+  queen: <FaChessQueen />,
+  rook: <FaChessRook />,
+  knight: <FaChessKnight />,
+  bishop: <FaChessBishop />,
+  'king-white': <FaChessKing className="text-white" />,
+  'king-black': <FaChessKing className="text-black" />,
+  draw: <FaRegHandshake />,
 };
 
-function getMsg(name: string) {
-  switch (name) {
+function renderContent(content: MessageContent) {
+  switch (content.kind) {
     case 'about':
       return (
         <div>
-          This chess program is open source and available at github.
+          {content.description}
           <ul>
-            <li>
-              <a href="https://github.com/pdigre/chessbuddy" target="_blank" rel="noreferrer">
-                Github pdigre/chessbuddy
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/pdigre/chessbuddy/wiki/User-guide"
-                target="_blank"
-                rel="noreferrer">
-                User Guide / instructions
-              </a>
-            </li>
+            {content.links.map(link => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       );
     case 'end':
       return (
         <div className="text-3xl">
-          Who won?
-          <img src="/png/win.png" alt="alt" />
+          {content.heading}
+          <img src={content.imageSrc} alt={content.heading} />
         </div>
       );
-    default:
-      return <span>{name}</span>;
+    case 'text':
+      return <span>{content.text}</span>;
   }
 }
+
+export const MessageDialog = observer(({ message }: { message: MessageService }) => {
+  const active = message.activeMessage;
+  return (
+    <Dialog
+      aria-labelledby="message"
+      open={message.show && active !== null}
+      onClose={message.closeAction}
+      className="text-center text-lg">
+      <DialogTitle id="message">{active?.title ?? ''}</DialogTitle>
+      <DialogContent>
+        <DialogContentText>{active ? renderContent(active.content) : null}</DialogContentText>
+      </DialogContent>
+      <DialogActions>
+        {active?.buttons.map(btn => (
+          <ConfigButton
+            key={btn.name}
+            onClick={() => message.respondAction(btn.name)}
+            label={btn.label}
+            icon={btn.icon ? ICONS[btn.icon] : undefined}
+          />
+        ))}
+      </DialogActions>
+    </Dialog>
+  );
+});

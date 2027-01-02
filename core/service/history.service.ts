@@ -1,6 +1,8 @@
-import { makeObservable, observable } from 'mobx';
+import { action, computed, makeObservable, observable } from 'mobx';
 import { History, Games } from '../model/history';
 import {
+  dashboardService,
+  isBrowser,
   storageService,
   playService,
   historyService,
@@ -16,6 +18,17 @@ export type GameEntry = {
   c2: string;
 };
 
+export type LogCell = {
+  index: number;
+  san: string;
+  isMarked: boolean;
+};
+
+export type LogRow = {
+  moveNumber: number;
+  cells: LogCell[];
+};
+
 /*
  * History of previous games, should store a maximum locally
  */
@@ -27,12 +40,19 @@ export class HistoryService {
     makeObservable(this, {
       history: observable,
       markHist: observable,
+      shouldAutoScroll: computed,
+      setMarkHist: action,
+      toggleMarkHistAction: action,
     });
     this.history = this.loadHistory();
     History.oldgames.forEach(x => this.history.push(x));
     const arr = this.history.map(x => History.create(x)).filter(x => x) as History[];
     const games = new Games(arr);
     storageService.storeObject('games', games);
+  }
+
+  get shouldAutoScroll(): boolean {
+    return this.markHist === -1;
   }
 
   storeGame() {
@@ -61,6 +81,18 @@ export class HistoryService {
     return txt.join('\r\n');
   };
 
+  exportPlayerFile = (name: string): void => {
+    if (!isBrowser || typeof document === 'undefined') return;
+    const downtext = this.downloadPlayerAction(name);
+    const data = new Blob([downtext], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(data);
+    const alink = document.createElement('a');
+    alink.href = url;
+    alink.download = name + '.txt';
+    alink.click();
+    window.URL.revokeObjectURL(url);
+  };
+
   getFilteredGames(name: string) {
     return this.history.filter(x => {
       const s = x.split(';');
@@ -80,11 +112,11 @@ export class HistoryService {
     });
   }
 
-  uploadFilesHistory(files: FileList | null) {
+  uploadFilesHistory = (files: FileList | null) => {
     if (files && files.length) {
       historyService.uploadHistory(files[0]);
     }
-  }
+  };
 
   private static upload: (text: string, history: string[]) => void = (text, history) => {
     const lines = text.replace(/\r/gi, '').split('\n');
@@ -110,9 +142,13 @@ export class HistoryService {
   // Actions
   // ****************************
 
-  setMarkHist(n: number) {
+  setMarkHist = (n: number) => {
     this.markHist = n;
-  }
+  };
+
+  toggleMarkHistAction = (id: number) => {
+    this.markHist = id === this.markHist ? -1 : id;
+  };
 
   decodeGame(row: string): GameEntry {
     const cols = row.split(';');
@@ -146,7 +182,7 @@ export class HistoryService {
     if (historyService.markHist >= 0) {
       if (playService.isComplete || playService.log.length == 0) {
         messageService.standard('load', reply => {
-          if (reply == 'Yes') {
+          if (reply === 'y' || reply === 'Yes' || reply === 'ok') {
             playService.loadGame();
           }
         });
@@ -169,5 +205,20 @@ export class HistoryService {
       rows[l][c] = t;
     });
     return rows;
+  }
+
+  getLogViewRows(): LogRow[] {
+    const mark = dashboardService.markLog;
+    return this.getLogRows().map((row, iRow) => ({
+      moveNumber: iRow,
+      cells: row.map((san, iCol) => {
+        const index = iRow * 2 + iCol;
+        return {
+          index,
+          san,
+          isMarked: index === mark,
+        };
+      }),
+    }));
   }
 }

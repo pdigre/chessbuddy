@@ -1,11 +1,12 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
+import { MobxLitElement } from '@adobe/lit-mobx';
 import { TW_CSS } from './css.ts';
-import { css, LitElement } from 'lit-element';
+import { css } from 'lit-element';
 import { configService, renderingService } from '../../core/service/index.service.ts';
 
 @customElement('cb-config-display')
-export class ConfigDisplay extends LitElement {
+export class ConfigDisplay extends MobxLitElement {
   static styles = [
     css`
       form {
@@ -19,40 +20,20 @@ export class ConfigDisplay extends LitElement {
     TW_CSS,
   ];
   render() {
-    const display = configService.display;
-    const rendering = renderingService;
     return html`
       <form name="Display" method="dialog">
-        <cb-config-boolean
-          .item=${rendering}
-          id="darkTheme"
-          label="Use dark theme"></cb-config-boolean>
-        <cb-config-boolean
-          .item=${display}
-          id="showFacts"
-          label="Show openings information"></cb-config-boolean>
-        <cb-config-boolean
-          .item=${display}
-          id="showHints"
-          label="Training mode / Stockfish suggestions"></cb-config-boolean>
-        <cb-config-boolean
-          .item=${rendering}
-          id="showCP"
-          label="Show CP - CentiPawns estimate"></cb-config-boolean>
-        <cb-config-boolean
-          .item=${display}
-          id="playCorrect"
-          label="Play giphy for correct moves"></cb-config-boolean>
-        <cb-config-boolean
-          .item=${display}
-          id="playMistake"
-          label="Play giphy for big mistake"></cb-config-boolean>
-        <cb-config-boolean
-          .item=${display}
-          id="playWinner"
-          label="Play giphy when game ends"></cb-config-boolean>
+        ${configService
+          .getDisplayToggles()
+          .map(
+            toggle => html`
+              <cb-config-boolean
+                .item=${toggle.item}
+                id=${toggle.id}
+                label=${toggle.label}></cb-config-boolean>
+            `
+          )}
         <cb-config-button
-          .onClick=${rendering.rotateAction}
+          .onClick=${renderingService.rotateAction}
           label="Rotate chessboard"
           icon="rotate_right"
           type="tonal"></cb-config-button>

@@ -98,10 +98,8 @@ export class App extends MobxLitElement {
   render() {
     const size = renderingService.getSize();
     const isVertical = renderingService.isVertical;
-    const isSimulatedFrame =
-      renderingService.canCycleScreen && renderingService.screenMode !== 'full';
     const style = `width: ${size.width}px; height: ${size.height}px;${
-      isSimulatedFrame ? ' outline: 2px solid rgba(100, 116, 139, 0.7);' : ''
+      renderingService.isSimulatedFrame ? ' outline: 2px solid rgba(100, 116, 139, 0.7);' : ''
     }`;
     const boardAreaStyle = `height: ${renderingService.cpHeight}px;`;
 

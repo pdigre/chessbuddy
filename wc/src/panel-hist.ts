@@ -2,7 +2,7 @@ import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { type GameEntry, HistoryService } from '../../core/service/history.service';
-import { action } from 'mobx';
+import { TouchScrollController } from '../../core/service/rendering.service';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';
 
@@ -10,30 +10,28 @@ import { TW_CSS } from './css.ts';
 export class PanelHist extends MobxLitElement {
   history!: HistoryService;
 
-  fingerStart = 0;
-  scrollStart = 0;
-  scrollMove = 0;
+  private touchScroll = new TouchScrollController();
+
   onTouchStartAction = (event: TouchEvent) => {
-    this.fingerStart = event.touches[0].pageY;
-    this.scrollStart = this.scrollMove;
+    this.touchScroll.onTouchStart(event.touches[0].pageY);
     event.preventDefault();
   };
   onTouchMoveAction = (event: TouchEvent) => {
-    const fingerMove = this.fingerStart - event.touches[0].pageY;
-    this.scrollMove = this.scrollStart + fingerMove;
-    //      scrollRef.current?.scroll({ top: scrollMove });
+    const top = this.touchScroll.onTouchMove(event.touches[0].pageY);
+    this.shadowRoot?.querySelector('.scroll-container')?.scroll({ top });
     event.preventDefault();
   };
 
-  clickAction = action((e: MouseEvent) => {
+  clickAction = (e: MouseEvent) => {
     e.preventDefault();
     const target = e.target as HTMLElement;
     if (target.nodeName == 'TD') {
       const id = +(target.parentNode as HTMLElement).id;
-      this.history.setMarkHist(id == this.history.markHist ? -1 : id);
-      this.requestUpdate();
+      if (!Number.isNaN(id)) {
+        this.history.toggleMarkHistAction(id);
+      }
     }
-  });
+  };
 
   static styles = [
     css`
@@ -61,11 +59,11 @@ export class PanelHist extends MobxLitElement {
     const rows = this.history.getGames();
     const mark = this.history.markHist;
     return html`
-      <div class="m-0 p-0 w-full overflow-auto" ref="{scrollRef}">
+      <div class="scroll-container m-0 p-0 w-full overflow-auto">
         <table
           class="table m-0 table-fixed w-full"
-          @touch-start=${this.onTouchStartAction}
-          @touch-move=${this.onTouchMoveAction}
+          @touchstart=${this.onTouchStartAction}
+          @touchmove=${this.onTouchMoveAction}
           @click=${this.clickAction}>
           <tbody>
             ${this.renderRows(rows, mark)}

@@ -6,16 +6,11 @@ import { ConfigBoolean, ConfigButton } from './config-widgets';
 import { renderingService } from '../../core/service/index.service';
 
 export const ConfigDisplay = observer(({ config }: { config: ConfigService }) => {
-  const item = config.display;
   return (
     <div className="w-[800px] h-[400px] flex flex-col text-center [&>div]:text-left">
-      <ConfigBoolean item={renderingService} id="darkTheme" label="Use dark theme" />
-      <ConfigBoolean item={item} id="showFacts" label="Show openings information" />
-      <ConfigBoolean item={item} id="showHints" label="Training mode / Stockfish suggestions" />
-      <ConfigBoolean item={renderingService} id="showCP" label="Show CP - CentiPawns estimate" />
-      <ConfigBoolean item={item} id="playCorrect" label="Play giphy for correct moves" />
-      <ConfigBoolean item={item} id="playMistake" label="Play giphy for big mistake" />
-      <ConfigBoolean item={item} id="playWinner" label="Play giphy when game ends" />
+      {config.getDisplayToggles().map(toggle => (
+        <ConfigBoolean key={toggle.id} item={toggle.item} id={toggle.id} label={toggle.label} />
+      ))}
       <ConfigButton
         onClick={renderingService.rotateAction}
         label="Rotate chessboard"

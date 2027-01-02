@@ -2,7 +2,6 @@ import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { ConfigService, ListType } from '../../core/service/config.service';
-import { action } from 'mobx';
 import { connectService, historyService } from '../../core/service/index.service';
 import { Human } from '../../core/model/human';
 import { TW_CSS } from './css.ts';
@@ -29,32 +28,26 @@ export class ConfigHuman extends MobxLitElement {
       onDelete,
     } = this.config.getListLogic(ListType.Human);
 
-    //  const uploadRef = useRef<HTMLInputElement>(null);
-    const hasEmail = hasSelect && (item as Human).email;
+    const canSync = hasSelect && connectService.canConnect(item as Human);
 
     const downloadPlayerAction = (event: Event) => {
       event.preventDefault();
-      const name = item.getName();
-      const downtext = historyService.downloadPlayerAction(name);
-      const data = new Blob([downtext], { type: 'text/plain' });
-      const alink = document.createElement('a');
-      alink.href = window.URL.createObjectURL(data);
-      alink.download = name + '.txt';
-      alink.click();
+      historyService.exportPlayerFile(item.getName());
     };
 
-    const uploadPlayerAction = action((event: Event) => {
+    const uploadPlayerAction = (event: Event) => {
       event.preventDefault();
-      //    uploadRef.current?.click();
-    });
-    const connectPlayerAction = action((event: Event) => {
+      const input = this.shadowRoot?.querySelector('#upload-input') as HTMLInputElement | null;
+      input?.click();
+    };
+    const connectPlayerAction = (event: Event) => {
       event.preventDefault();
       connectService.connectAction(item as Human);
-    });
-    const onUpload = action((e: MouseEvent) => {
-      // @ts-ignore
-      historyService.uploadFilesHistory(e.currentTarget?.files);
-    });
+    };
+    const onUpload = (e: Event) => {
+      const input = e.currentTarget as HTMLInputElement | null;
+      historyService.uploadFilesHistory(input?.files ?? null);
+    };
 
     return html`
       <table class="w-full">
@@ -68,14 +61,13 @@ export class ConfigHuman extends MobxLitElement {
         </tr>
         <tr>
           <td>
-            <a className="hidden" download="games.txt"> download it </a>
             <input
+              id="upload-input"
               type="file"
               class="hidden"
-              multiple=${false}
+              ?multiple=${false}
               accept=".txt,text/plain"
-              .onChange=${onUpload}
-              ref="{uploadRef}" />
+              @change=${onUpload} />
           </td>
         </tr>
         <tr>
@@ -113,9 +105,9 @@ export class ConfigHuman extends MobxLitElement {
               .disabled=${!hasSelect}></cb-config-button>
             <cb-config-button
               .onClick=${connectPlayerAction}
-              label="Update"
+              label=${connectService.connectLabel}
               icon="online_prediction"
-              .disabled=${!hasEmail}></cb-config-button>
+              .disabled=${!canSync}></cb-config-button>
           </td>
         </tr>
       </table>

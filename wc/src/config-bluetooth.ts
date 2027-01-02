@@ -13,7 +13,7 @@ export class ConfigBluetooth extends MobxLitElement {
 
   render() {
     const item = this.config.bt;
-    const drivers = bluetoothService.getDrivers().map(d => d.name);
+    const drivers = bluetoothService.getDriverNames();
 
     return html`
       <table class="w-full">

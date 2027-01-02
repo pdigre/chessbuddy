@@ -67,4 +67,26 @@ describe('Dialogs, undo, and edit integration (MobX glue)', () => {
     expect(editStates).toEqual([true, false]);
     expect(editService.editFen).toContain('4Q3');
   });
+
+  test('toggleLogMarkAction replays and toggles marked move and revert accepts button name "y"', () => {
+    expect(playService.pieceMoveAction('e2', 'e4')).toBe(true);
+    expect(playService.pieceMoveAction('e7', 'e5')).toBe(true);
+    dashboardService.clearUndoTimer();
+
+    playService.toggleLogMarkAction(1);
+    expect(dashboardService.markLog).toBe(1);
+    expect(dashboardService.playButtonState).toBe('undo');
+
+    // Clicking the same cell unmarks and returns to latest position
+    playService.toggleLogMarkAction(1);
+    expect(dashboardService.markLog).toBe(-1);
+
+    // Marking move 1 and confirming revert via canonical button name 'y'
+    playService.toggleLogMarkAction(1);
+    playService.playButtonAction();
+    expect(messageService.activeMessage?.name).toBe('revert');
+    h.answerDialog('y');
+    expect(playService.log).toEqual(['e4']);
+    expect(dashboardService.markLog).toBe(-1);
+  });
 });

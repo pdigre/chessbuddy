@@ -21,10 +21,7 @@ export class ConfigGame extends MobxLitElement {
   ];
 
   render() {
-    const players = [...this.config.humans, ...this.config.bots];
-    console.log(players);
-    const playerNames = Array.from(players.map(x => x.getName()));
-    console.log(playerNames);
+    const playerNames = this.config.playerNames;
     const item = this.config.game;
 
     return html`
@@ -51,7 +48,7 @@ export class ConfigGame extends MobxLitElement {
               class=""
               label="Timer setting"
               id="clock"
-              .choices=${this.config.clocks.map(x => x.name)}
+              .choices=${this.config.clockNames}
               .item=${item}></cb-config-select>
           </td>
         </tr>

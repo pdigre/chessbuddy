@@ -9,12 +9,13 @@ import { PanelHist } from './panel-hist';
 
 export const Panel = observer(
   ({ dashboard, edit }: { dashboard: DashboardService; edit: EditService }) => {
-    return edit.showEdit ? (
-      <PanelEdit edit={edit} />
-    ) : dashboard.showHist ? (
-      <PanelHist history={historyService} />
-    ) : (
-      <PanelLog play={playService} history={historyService} />
-    );
+    switch (dashboard.activePage) {
+      case 'edit':
+        return <PanelEdit edit={edit} />;
+      case 'hist':
+        return <PanelHist history={historyService} />;
+      default:
+        return <PanelLog play={playService} history={historyService} />;
+    }
   }
 );

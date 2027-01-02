@@ -1,6 +1,13 @@
+import { action, computed, makeObservable, observable } from 'mobx';
 import { Human } from '../model/human';
 import { History } from '../model/history';
-import { configService, historyService, messageService, renderingService } from './index.service';
+import {
+  configService,
+  historyService,
+  isBrowser,
+  messageService,
+  renderingService,
+} from './index.service';
 import type { Bot } from '../model/bot.ts';
 import type { RenderingService } from './rendering.service.ts';
 
@@ -18,6 +25,32 @@ export type REQU = {
 const CLIENT_ID = '210193644238-4kfjtd85p04vu3f8n3vsrmfp2191fia8.apps.googleusercontent.com';
 
 export class ConnectService {
+  isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+
+  constructor() {
+    makeObservable(this, {
+      isOnline: observable,
+      connectLabel: computed,
+      setOnlineAction: action,
+    });
+    if (isBrowser) {
+      window.addEventListener('online', () => this.setOnlineAction(true));
+      window.addEventListener('offline', () => this.setOnlineAction(false));
+    }
+  }
+
+  setOnlineAction = (online: boolean) => {
+    this.isOnline = online;
+  };
+
+  get connectLabel(): string {
+    return this.isOnline ? 'Update' : 'Update (Offline)';
+  }
+
+  canConnect = (human?: Human): boolean => {
+    return Boolean(human?.email) && this.isOnline;
+  };
+
   readonly connectAction: (human: Human) => void = async human => {
     try {
       if (typeof navigator !== 'undefined' && !navigator.onLine) {

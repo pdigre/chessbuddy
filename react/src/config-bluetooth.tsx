@@ -2,13 +2,12 @@ import React from 'react';
 import { ConfigService } from '../../core/service/config.service';
 import { observer } from 'mobx-react';
 import { MdBluetoothConnected } from 'react-icons/md';
-import { action } from 'mobx';
 import { ConfigButton, ConfigSelect, ConfigText } from './config-widgets';
 import { bluetoothService } from '../../core/service/index.service';
 
 export const ConfigBluetooth = observer(({ config }: { config: ConfigService }) => {
   const item = config.bt;
-  const drivers = bluetoothService.getDrivers().map(d => d.name);
+  const drivers = bluetoothService.getDriverNames();
 
   return (
     <div className="w-[800px] h-[400px] flex flex-col text-center [&>div]:text-left">
@@ -22,18 +21,18 @@ export const ConfigBluetooth = observer(({ config }: { config: ConfigService }) 
       <div>&nbsp;</div>
       <div className="[&>button]:mx-2">
         <ConfigButton
-          onClick={action(bluetoothService.connect)}
+          onClick={bluetoothService.connect}
           label="Connect"
           icon={<MdBluetoothConnected />}
         />
         <ConfigButton
-          onClick={action(bluetoothService.hardReset)}
+          onClick={bluetoothService.hardReset}
           label="Hard Reset"
           icon={<MdBluetoothConnected />}
           outline={true}
         />
         <ConfigButton
-          onClick={action(bluetoothService.copyBoard)}
+          onClick={bluetoothService.copyBoard}
           label="Copy Board"
           icon={<MdBluetoothConnected />}
           outline={true}

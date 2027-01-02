@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { configService } from '../../core/service/index.service';
-import { ListMode, ListType } from '../../core/service/config.service';
+import { ListType } from '../../core/service/config.service';
 import { property } from 'lit-element/decorators.js';
 import { MD_ICONS, TW_CSS } from './css';
 import { css, LitElement } from 'lit-element';
@@ -19,7 +19,7 @@ export const LIST_CSS = css`
 @customElement('cb-config-list')
 export class ConfigList extends LitElement {
   @property({
-    hasChanged(_newVal: ListItem[], _oldVal: ListItem[]) {
+    hasChanged() {
       return true;
     },
   })
@@ -81,20 +81,17 @@ export class ConfigPopup extends LitElement {
     if (!this.show) {
       return html``;
     }
-    const listProps = configService.ListTypes.get(this.type);
-    const typeName = listProps?.title;
-    const isEdit = configService.isEdit();
-    const label = (isEdit ? 'Save ' : 'Add ') + typeName;
-    const icon = isEdit ? 'save' : 'add';
-    const title = (isEdit ? 'Edit ' : 'Add ') + typeName;
-    const onClose = () => configService.setListModeAction(ListMode.None);
+    const { popupTitle, saveLabel, saveIcon, onClose } = configService.getListLogic(this.type);
     return html`
       ${MD_ICONS}
       <md-dialog aria-labelledby="message" @close=${onClose} class="text-center text-lg" open>
-        <div slot="headline">${title}</div>
+        <div slot="headline">${popupTitle}</div>
         <form slot="content" id="form-id" method="dialog">
           <slot></slot>
-          <cb-config-button .onClick=${this.onSave} label=${label} icon=${icon}></cb-config-button>
+          <cb-config-button
+            .onClick=${this.onSave}
+            label=${saveLabel}
+            icon=${saveIcon}></cb-config-button>
         </form>
       </md-dialog>
     `;

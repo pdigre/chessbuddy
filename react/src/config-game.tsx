@@ -6,9 +6,8 @@ import { playService } from '../../core/service/index.service';
 import { ConfigButton, ConfigSelect } from './config-widgets';
 
 export const ConfigGame = observer(({ config }: { config: ConfigService }) => {
-  const players = [...config.humans, ...config.bots];
-  const playerNames = Array.from(players.map(x => x.getName()));
-  const clocks = Array.from(config.clocks.map(x => x.name));
+  const playerNames = config.playerNames;
+  const clocks = config.clockNames;
   const item = config.game;
 
   return (

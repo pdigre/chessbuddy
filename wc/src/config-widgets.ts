@@ -4,7 +4,6 @@ import { property } from 'lit-element/decorators.js';
 import { MD_ICONS, TW_CSS } from './css';
 import { css, LitElement } from 'lit-element';
 import { getProp, setProp } from '../../core/model/model.ts';
-import { action } from 'mobx';
 
 @customElement('cb-config-button')
 export class ConfigButton extends LitElement {
@@ -139,7 +138,7 @@ export class ConfigBoolean extends LitElement {
   render() {
     const checked = getProp(this.item, this.id);
     const onChange = (e: Event) =>
-      setProp(this.item, this.id, String((e.target as HTMLInputElement).checked));
+      setProp(this.item, this.id, (e.target as HTMLInputElement).checked);
     return html`
       <label>
         <md-checkbox touch-target="wrapper" .checked=${!!checked} @change=${onChange}></md-checkbox>
@@ -173,11 +172,10 @@ export class ConfigSelect extends LitElement {
   ];
 
   render() {
-    console.log('choices=' + this.choices);
     const value = getProp(this.item, this.id);
-    const onSelect = action((event: MouseEvent) => {
+    const onSelect = (event: MouseEvent) => {
       setProp(this.item, this.id, (event.target as HTMLInputElement).value);
-    });
+    };
     return html`
       <md-outlined-select label=${this.label}>
         <md-select-option

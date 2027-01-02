@@ -1,6 +1,5 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import { action } from 'mobx';
 
 // MUI Imports
 import { ThemeProvider } from '@mui/material/styles';
@@ -40,9 +39,6 @@ import { lightTheme, darkTheme } from './theme';
 const SidePanel = observer(({ rendering }: { rendering: RenderingService }) => {
   const version = messageService.getVersion();
 
-  // Extracting handlers makes the JSX cleaner and preserves the MobX action wrapping.
-  const handleAboutClick = action(() => messageService.standard('about'));
-  const handlePlayAll = action(mediaService.playAllAction);
   const handleCycleScreen = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     rendering.cycleScreenAction();
@@ -51,10 +47,15 @@ const SidePanel = observer(({ rendering }: { rendering: RenderingService }) => {
   return (
     <div className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden text-center">
       <h3 className="h-8 text-lg dark:text-white flex flex-row items-center justify-center gap-3 px-2 shrink-0">
-        <span onClick={handleAboutClick} className="cursor-pointer text-xl whitespace-nowrap">
+        <span
+          onClick={messageService.aboutAction}
+          className="cursor-pointer text-xl whitespace-nowrap">
           ChessBuddy {version}
         </span>
-        <MdRefresh className="cursor-pointer text-lg shrink-0" onClick={handlePlayAll} />
+        <MdRefresh
+          className="cursor-pointer text-lg shrink-0"
+          onClick={mediaService.playAllAction}
+        />
         <a href="wc.html" className="underline">
           react
         </a>
@@ -79,11 +80,10 @@ const SidePanel = observer(({ rendering }: { rendering: RenderingService }) => {
 
 export const ChessBuddy = observer(({ rendering }: { rendering: RenderingService }) => {
   const { width, height } = rendering.getSize();
-  const isSimulatedFrame = rendering.canCycleScreen && rendering.screenMode !== 'full';
   const style: React.CSSProperties = {
     width: `${width}px`,
     height: `${height}px`,
-    outline: isSimulatedFrame ? '2px solid rgba(100, 116, 139, 0.7)' : undefined,
+    outline: rendering.isSimulatedFrame ? '2px solid rgba(100, 116, 139, 0.7)' : undefined,
   };
 
   const boardColumn = (

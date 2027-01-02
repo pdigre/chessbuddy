@@ -3,7 +3,6 @@ import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { ConfigService, ListType } from '../../core/service/config.service';
 import { ConnectService } from '../../core/service/connect.service';
-import { Engines } from '../../core/model/bot';
 import { TW_CSS } from './css.ts';
 import { LIST_CSS } from './config-lists.ts';
 
@@ -28,7 +27,7 @@ export class ConfigBot extends MobxLitElement {
       onEdit,
       onDelete,
     } = this.config.getListLogic(ListType.Bot);
-    const engines = Array.from(Engines.map(x => x.name));
+    const engines = this.config.engineNames;
 
     return html`
       <table class="w-full">

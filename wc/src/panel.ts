@@ -1,12 +1,29 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { DashboardService } from '../../core/service/dashboard.service';
+import {
+  DashboardService,
+  type HistoryButtonState,
+  type PlayButtonState,
+} from '../../core/service/dashboard.service';
 import { EditService } from '../../core/service/edit.service';
 import { HistoryService } from '../../core/service/history.service';
 import { configService, playService } from '../../core/service/index.service';
 import { TW_CSS, MD_ICONS } from './css';
 import { css } from 'lit-element';
+
+const PLAY_ICONS: Record<PlayButtonState, string> = {
+  undo: 'undo',
+  play: 'play_arrow',
+  pause: 'pause',
+};
+
+const HISTORY_ICONS: Record<HistoryButtonState, string> = {
+  load: 'input',
+  edit: 'edit',
+  open: 'folder_open',
+  history: 'history',
+};
 
 @customElement('cb-panel')
 export class Panel extends MobxLitElement {
@@ -44,21 +61,10 @@ export class Panel extends MobxLitElement {
   ];
 
   render() {
-    const isGotoHist = this.dashboard.showHist && this.history.markHist >= 0;
-    const isHistUndo = !this.dashboard.showHist && this.dashboard.markLog >= 0;
-    const isPlayUndo = playService.isPlaying && this.dashboard.showUndo;
-    const button1 =
-      isHistUndo || isPlayUndo ? 'undo' : playService.isPlaying ? 'play_arrow' : 'pause';
-    const button2 = isGotoHist
-      ? this.edit.showEdit
-        ? 'input'
-        : 'edit'
-      : this.dashboard.showHist
-        ? 'folder_open'
-        : 'history';
-
-    const page = this.edit.showEdit ? 'edit' : this.dashboard.showHist ? 'hist' : 'log';
-    const show = (name: string) => (page == name ? '' : 'hidden');
+    const { activePage, playButtonState, historyButtonState } = this.dashboard.getPanelState();
+    const button1 = PLAY_ICONS[playButtonState];
+    const button2 = HISTORY_ICONS[historyButtonState];
+    const show = (name: string) => (activePage === name ? '' : 'hidden');
     return html`
       ${MD_ICONS}
       <md-tabs color="primary" aria-label="outlined primary button group" class="w-full">

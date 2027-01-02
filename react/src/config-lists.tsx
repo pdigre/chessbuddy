@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from '@mui/material';
 import { MdAdd, MdDelete, MdEdit, MdSave } from 'react-icons/md';
-import { ListMode, ListType } from '../../core/service/config.service';
+import { ListType } from '../../core/service/config.service';
 import { configService } from '../../core/service/index.service';
 import { ConfigButton } from './config-widgets';
 import { ListItem } from '../../core/model/model';
@@ -64,23 +64,16 @@ export const ConfigPopup: React.FC<{
     return <div></div>;
   }
 
-  const listProps = configService.ListTypes.get(type);
-  const typeName = listProps?.title;
-  const isEdit = configService.isEdit();
-  const label = (isEdit ? 'Save ' : 'Add ') + typeName;
-  const icon = isEdit ? <MdSave /> : <MdAdd />;
-  const title = (isEdit ? 'Edit ' : 'Add ') + typeName;
-  const onClose = () => {
-    configService.setListModeAction(ListMode.None);
-  };
+  const { popupTitle, saveLabel, saveIcon, onClose } = configService.getListLogic(type);
+  const icon = saveIcon === 'save' ? <MdSave /> : <MdAdd />;
   return (
     <Dialog aria-labelledby="message" onClose={onClose} className="text-center text-lg" open>
-      <DialogTitle id="message">{title}</DialogTitle>
+      <DialogTitle id="message">{popupTitle}</DialogTitle>
       <DialogContent>
         <DialogContentText>{children}</DialogContentText>
       </DialogContent>
       <DialogActions>
-        <ConfigButton onClick={onSave} label={label} icon={icon} />
+        <ConfigButton onClick={onSave} label={saveLabel} icon={icon} />
       </DialogActions>
     </Dialog>
   );

@@ -1,4 +1,11 @@
-import { action, makeObservable, observable } from 'mobx';
+import {
+  action,
+  autorun,
+  computed,
+  type IReactionDisposer,
+  makeObservable,
+  observable,
+} from 'mobx';
 import { isBrowser, storageService } from './index.service.ts';
 import { Render } from '../model/render.ts';
 import { Device } from '../model/device.ts';
@@ -21,6 +28,7 @@ export interface ScreenEnvironment {
 
 export const GOOD_BROWSER_MIN_WIDTH = 1000;
 export const GOOD_BROWSER_MIN_HEIGHT = 600;
+export const COMPACT_WIDTH_BREAKPOINT = 600;
 export const CP_WIDTH = 24;
 export const PLAYER_BAR_HEIGHT = 31;
 export const BOARD_VERTICAL_MARGIN = 68;
@@ -91,6 +99,37 @@ export function readBrowserEnvironment(): ScreenEnvironment {
   };
 }
 
+export function registerServiceWorker(url = '/service-worker.js', scope = '/'): void {
+  if (!isBrowser || !('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(url, { scope })
+      .then(reg => {
+        console.log('Service worker registered:', reg.scope);
+      })
+      .catch(err => {
+        console.error('Service worker registration failed:', err);
+      });
+  });
+}
+
+export class TouchScrollController {
+  private fingerStart = 0;
+  private scrollStart = 0;
+  private scrollMove = 0;
+
+  onTouchStart(pageY: number): void {
+    this.fingerStart = pageY;
+    this.scrollStart = this.scrollMove;
+  }
+
+  onTouchMove(pageY: number): number {
+    const fingerMove = this.fingerStart - pageY;
+    this.scrollMove = this.scrollStart + fingerMove;
+    return this.scrollMove;
+  }
+}
+
 export class RenderingService extends Render {
   static readonly IPAD_H_PWA: ScreenSize = { width: 1190, height: 762 };
   static readonly IPAD_H_CHROME: ScreenSize = { width: 1180, height: 740 };
@@ -127,6 +166,8 @@ export class RenderingService extends Render {
       boardWidth: observable,
       cpHeight: observable,
       isVertical: observable,
+      isSimulatedFrame: computed,
+      isCompact: computed,
     });
     storageService.load(this);
     this.storeDeviceInfo();
@@ -244,6 +285,24 @@ export class RenderingService extends Render {
   storeDeviceInfo() {
     storageService.save(new Device());
   }
+
+  private themeSyncDisposer?: IReactionDisposer;
+
+  get isSimulatedFrame(): boolean {
+    return this.canCycleScreen && this.screenMode !== 'full';
+  }
+
+  get isCompact(): boolean {
+    return this.width < COMPACT_WIDTH_BREAKPOINT;
+  }
+
+  enableBodyThemeClass = (className = 'dark-mode'): void => {
+    if (!isBrowser || typeof document === 'undefined') return;
+    this.themeSyncDisposer?.();
+    this.themeSyncDisposer = autorun(() => {
+      document.body.classList.toggle(className, this.darkTheme);
+    });
+  };
 
   getSize(): ScreenSize {
     return { width: this.width, height: this.height };

@@ -1,4 +1,4 @@
-import React, { MouseEvent, useEffect, useRef, useState } from 'react';
+import React, { MouseEvent, useRef } from 'react';
 import { Human } from '../../core/model/human';
 import { ConnectService } from '../../core/service/connect.service';
 import { observer } from 'mobx-react';
@@ -15,31 +15,11 @@ export const ConfigHuman = observer(
     );
 
     const uploadRef = useRef<HTMLInputElement>(null);
-    const [isOnline, setIsOnline] = useState(
-      typeof navigator !== 'undefined' ? navigator.onLine : true
-    );
-    const hasEmail = hasSelect && (item as Human).email;
-
-    useEffect(() => {
-      const handleOnline = () => setIsOnline(true);
-      const handleOffline = () => setIsOnline(false);
-      window.addEventListener('online', handleOnline);
-      window.addEventListener('offline', handleOffline);
-      return () => {
-        window.removeEventListener('online', handleOnline);
-        window.removeEventListener('offline', handleOffline);
-      };
-    }, []);
+    const canSync = hasSelect && connect.canConnect(item as Human);
 
     const downloadPlayerAction = (event: MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
-      const name = item.getName();
-      const downtext = historyService.downloadPlayerAction(name);
-      const data = new Blob([downtext], { type: 'text/plain' });
-      const alink = document.createElement('a');
-      alink.href = window.URL.createObjectURL(data);
-      alink.download = name + '.txt';
-      alink.click();
+      historyService.exportPlayerFile(item.getName());
     };
 
     const uploadPlayerAction = (event: MouseEvent<HTMLButtonElement>) => {
@@ -55,9 +35,6 @@ export const ConfigHuman = observer(
     return (
       <div className="w-[800px] h-[400px] flex flex-col text-center [&>div]:text-left">
         <ConfigListTable onSelect={onSelect} cursor={cursor} items={items} />
-        <a className="hidden" download="games.txt">
-          download it
-        </a>
         <input
           type="file"
           className="hidden"
@@ -81,9 +58,9 @@ export const ConfigHuman = observer(
           />
           <ConfigButton
             onClick={connectPlayerAction}
-            label={isOnline ? 'Update' : 'Update (Offline)'}
+            label={connect.connectLabel}
             icon={<MdOnlinePrediction />}
-            disabled={!hasEmail || !isOnline}
+            disabled={!canSync}
           />
         </ConfigListButtons>
         <ConfigPopup show={show} type={type} onSave={onSave}>

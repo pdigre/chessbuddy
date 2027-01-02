@@ -1,4 +1,5 @@
 import { Chess, SQUARES } from 'chess.js';
+import { runInAction } from 'mobx';
 import { FEN } from '../model/fen';
 import { bluetoothService, configService, mediaService, playService } from './index.service';
 
@@ -50,7 +51,9 @@ export class EboardService {
     if (this.lastBrd) {
       const fen = playService.fen;
       const i = fen.indexOf(' ');
-      playService.fen = FEN.brd2fen(this.lastBrd) + fen.substring(i);
+      runInAction(() => {
+        playService.fen = FEN.brd2fen(this.lastBrd!) + fen.substring(i);
+      });
       bluetoothService.clearLeds();
       this.reset();
     }
