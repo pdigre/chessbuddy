@@ -19,6 +19,7 @@ An iPad app that follows along when playing chess with my friends.
 - Names of openings
 - Suggest moves
 - Evaluates CP score throughout the game
+
 </details>
 
 <details>

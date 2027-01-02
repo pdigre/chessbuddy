@@ -1,3 +1,4 @@
+import { describe, expect, jest, test } from 'bun:test';
 import { messageService } from './index.service.ts';
 import { reaction, runInAction } from 'mobx';
 

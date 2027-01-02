@@ -1,4 +1,4 @@
-import { CSSResultArray, css, html } from 'lit-element';
+import { type CSSResultArray, css, html } from 'lit-element';
 
 export const TW_CSS: CSSResultArray = [
   css`

@@ -5,7 +5,7 @@ import { ListMode, ListType } from '../../core/service/config.service';
 import { property } from 'lit-element/decorators.js';
 import { MD_ICONS, TW_CSS } from './css';
 import { css, LitElement } from 'lit-element';
-import { ListItem } from '../../core/model/model.ts';
+import type { ListItem } from '../../core/model/model.ts';
 
 export const LIST_CSS = css`
   cb\-config\-list,

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from '@jest/globals';
+import { beforeEach, describe, expect, test } from 'bun:test';
 import { RulesService } from './rules.service';
 
 describe('Test RulesService', () => {

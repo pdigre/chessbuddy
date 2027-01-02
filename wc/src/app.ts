@@ -127,11 +127,13 @@ export class App extends MobxLitElement {
             <span class="link material-symbols-outlined">refresh</span>
           </md-text-button>
           <a class="link" href="index.html">wc</a>
-          ${renderingService.canCycleScreen
-            ? html`<a class="link" href="#screen" @click=${this.cycleScreen}
-                >${renderingService.screenMode}</a
-              >`
-            : ''}
+          ${
+            renderingService.canCycleScreen
+              ? html`<a class="link" href="#screen" @click=${this.cycleScreen}
+                  >${renderingService.screenMode}</a
+                >`
+              : ''
+          }
         </h3>
         <cb-panel .edit=${editService} .dashboard=${dashboardService} .history=${historyService}>
           <cb-feninfo slot="top" .play=${playService}></cb-feninfo>
@@ -145,17 +147,19 @@ export class App extends MobxLitElement {
     return html`
       ${MD_ICONS}
       <div class="main flex m-0 p-0 ${isVertical ? 'flex-col' : 'flex-row'}" style=${style}>
-        ${isVertical
-          ? html`
-              <div class="board-area" style=${boardAreaStyle}>
+        ${
+          isVertical
+            ? html`
+                <div class="board-area" style=${boardAreaStyle}>
+                  <cb-cp .analyzer=${analyzerService} .rendering=${renderingService}></cb-cp>
+                  ${boardColumn}
+                </div>
+              `
+            : html`
                 <cb-cp .analyzer=${analyzerService} .rendering=${renderingService}></cb-cp>
                 ${boardColumn}
-              </div>
-            `
-          : html`
-              <cb-cp .analyzer=${analyzerService} .rendering=${renderingService}></cb-cp>
-              ${boardColumn}
-            `}
+              `
+        }
         ${sidePanel}
         <cb-message-dialog .message=${messageService}></cb-message-dialog>
         <cb-dialog-mp4 .mp4=${mediaService}></cb-dialog-mp4>

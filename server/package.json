@@ -4,10 +4,8 @@
   "homepage": ".",
   "type": "module",
   "dependencies": {
-    "@google-cloud/firestore": "^7.11.3",
-    "@types/node": "^24.3.0",
-    "esbuild": "^0.25.9",
-    "google-auth-library": "^10.5.0"
+    "@google-cloud/firestore": "^9.4.1",
+    "google-auth-library": "^11.4.1"
   },
   "scripts": {
     "dev": "bun --inspect serve.ts",
@@ -17,23 +15,17 @@
     "test": "bun test --pass-with-no-tests"
   },
   "devDependencies": {
-    "eslint": "9.39.0",
-    "@eslint/compat": "1.4.1",
-    "@eslint/eslintrc": "3.3.1",
-    "@eslint/js": "9.39.0",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.8.0",
-    "@types/jest": "^30.0.0",
-    "@typescript-eslint/eslint-plugin": "8.46.2",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-prettier": "5.5.4",
-    "globals": "16.3.0",
-    "jest": "^30.0.5",
-    "prettier": "3.6.2",
-    "ts-jest": "^29.4.1",
+    "@eslint/js": "10.0.1",
+    "@types/node": "^26.6.12",
     "bun-types": "1.5.0",
-    "typescript": "5.9.3",
-    "vite": "7.1.12"
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.3.0",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-import-x": "4.20.5",
+    "eslint-plugin-prettier": "5.5.7",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
   }
 }

@@ -5,21 +5,20 @@
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "allowJs": false,
     "skipLibCheck": true,
-    "esModuleInterop": false,
-    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["bun-types", "jest", "@testing-library/jest-dom"],
-    "baseUrl": "..",
+    "types": ["bun-types", "@types/web-bluetooth", "@types/w3c-web-serial"],
     "paths": {
-      "service/*": ["core/service/*"],
-      "model/*": ["core/model/*"]
+      "service/*": ["../core/service/*"],
+      "model/*": ["../core/model/*"]
     }
   },
   "include": ["src"]

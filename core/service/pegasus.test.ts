@@ -1,4 +1,4 @@
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'bun:test';
 import { SQUARES, type Square } from 'chess.js';
 import { FEN } from '../model/fen';
 import {

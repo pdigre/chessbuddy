@@ -1,7 +1,7 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { GameEntry, HistoryService } from '../../core/service/history.service';
+import { type GameEntry, HistoryService } from '../../core/service/history.service';
 import { action } from 'mobx';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';

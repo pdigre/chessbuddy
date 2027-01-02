@@ -4,7 +4,8 @@
     "useDefineForClassFields": true,
     "module": "ESNext",
     "lib": ["ESNext", "DOM"],
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "strict": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -14,7 +15,7 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "skipLibCheck": true,
-    "types": ["bun-types", "jest", "@types/web-bluetooth"]
+    "types": ["bun-types", "@types/web-bluetooth"]
   },
   "include": ["model", "service"]
 }

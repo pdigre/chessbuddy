@@ -7,7 +7,6 @@ import {
   FormControlLabel,
   Checkbox,
   NativeSelect,
-  ButtonPropsVariantOverrides,
 } from '@mui/material';
 import { renderingService } from '../../core/service/index.service';
 import { action } from 'mobx';
@@ -64,7 +63,7 @@ export const ConfigBoolean: React.FC<{
         <Checkbox
           checked={!!v}
           onChange={onChange}
-          inputProps={{ 'aria-label': 'primary checkbox' }}
+          slotProps={{ input: { 'aria-label': 'primary checkbox' } }}
         />
       }
       label={label}

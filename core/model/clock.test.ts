@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test';
 import { Clock, type TimeRule } from './clock';
 
 describe('Clock', () => {

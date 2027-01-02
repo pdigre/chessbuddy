@@ -1,22 +1,52 @@
-import { fixupConfigRules } from "@eslint/compat";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import js from "@eslint/js";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-});
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import eslintReact from '@eslint-react/eslint-plugin';
+import importX from 'eslint-plugin-import-x';
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import globals from 'globals';
 
 export default [
-    ...fixupConfigRules(compat.extends("react-app", "react-app/jest")),
-    {
-        rules: {
-            "@typescript-eslint/no-useless-constructor": "off",
-            "import/no-useless-path-segments": "off"
-        }
-    }
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  eslintReact.configs['recommended-typescript'],
+  eslintPluginPrettierRecommended,
+  {
+    plugins: {
+      'import-x': importX,
+    },
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+      },
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+    },
+    settings: {
+      'import-x/resolver': {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+    },
+    rules: {
+      'prettier/prettier': [
+        'error',
+        {
+          endOfLine: 'auto',
+        },
+      ],
+      '@typescript-eslint/no-useless-constructor': 'off',
+      '@typescript-eslint/no-unused-vars': ['warn', { varsIgnorePattern: '^React$' }],
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-empty-object-type': 'off',
+      '@typescript-eslint/triple-slash-reference': 'off',
+      'no-case-declarations': 'off',
+      'import-x/no-useless-path-segments': 'off',
+      '@eslint-react/no-nested-component-definitions': 'warn',
+      '@eslint-react/static-components': 'warn',
+    },
+  },
 ];
