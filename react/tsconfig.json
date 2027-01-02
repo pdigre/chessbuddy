@@ -15,7 +15,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["bun-types", "jest", "@testing-library/jest-dom"],
+    "types": ["bun-types", "@testing-library/jest-dom"],
     "baseUrl": "..",
     "paths": {
       "service/*": ["core/service/*"],

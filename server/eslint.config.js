@@ -1,7 +1,6 @@
 import typescriptEslint from '@typescript-eslint/eslint-plugin';
 import prettier from 'eslint-plugin-prettier';
 import _import from 'eslint-plugin-import';
-import mobx from 'eslint-plugin-mobx';
 import { fixupPluginRules } from '@eslint/compat';
 import globals from 'globals';
 import tsParser from '@typescript-eslint/parser';
@@ -29,12 +28,12 @@ export default [
       '@typescript-eslint': typescriptEslint,
       prettier,
       import: fixupPluginRules(_import),
-      mobx,
     },
 
     languageOptions: {
       globals: {
         ...globals.browser,
+        ...globals.node,
       },
 
       parser: tsParser,
@@ -61,7 +60,6 @@ export default [
       ],
 
       'import/no-unresolved': 'error',
-      'mobx/missing-observer': 'off',
     },
   },
   {

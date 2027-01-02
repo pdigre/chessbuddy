@@ -1,11 +1,11 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
-import { PropertyValueMap, html } from 'lit';
+import { type PropertyValueMap, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { MdDialog } from '@material/web/dialog/dialog';
-import { MessageService, messageType } from '../../core/service/message.service';
+import { MessageService, type messageType } from '../../core/service/message.service';
 import { action } from 'mobx';
 import { TW_CSS, MD_ICONS } from './css';
-import { css, TemplateResult } from 'lit-element';
+import { css, type TemplateResult } from 'lit-element';
 import { SVG_DRAW, SVG_KING } from './svg';
 import { configService } from '../../core/service/index.service';
 

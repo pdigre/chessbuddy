@@ -78,7 +78,7 @@ export default defineConfig({
     rollupOptions: {
       watch: false,
       treeshake: false,
-      preserveEntrySignatures: true,
+      preserveEntrySignatures: 'exports-only',
       output: {
         dynamicImportInCjs: false,
       },

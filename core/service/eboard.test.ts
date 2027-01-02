@@ -1,4 +1,4 @@
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'bun:test';
 import './index.service';
 import { EboardService, type DetectedMove } from './eboard.service';
 import { FEN } from '../model/fen';

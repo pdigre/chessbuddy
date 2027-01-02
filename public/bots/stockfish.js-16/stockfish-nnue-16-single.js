@@ -188,9 +188,9 @@
         z = 'undefined' != typeof TextDecoder ? new TextDecoder('utf8') : void 0;
       function K(e, n, t) {
         var r = n + t;
-        for (t = n; e[t] && !(r <= t); ) ++t;
+        for (t = n; e[t] && !(r <= t);) ++t;
         if (16 < t - n && e.subarray && z) return z.decode(e.subarray(n, t));
-        for (r = ''; n < t; ) {
+        for (r = ''; n < t;) {
           var o,
             a,
             i = e[n++];
@@ -315,7 +315,7 @@
         }
       }
       function b(e) {
-        for (; 0 < e.length; ) {
+        for (; 0 < e.length;) {
           var n,
             t = e.shift();
           'function' == typeof t
@@ -385,7 +385,7 @@
             m && w.overrideMimeType(_),
             d)
           )
-            for (; (u = T[d >> 2]) && (e = T[(d + 4) >> 2]); )
+            for (; (u = T[d >> 2]) && (e = T[(d + 4) >> 2]);)
               ((d += 8), (u = C(u)), (e = C(e)), w.setRequestHeader(u, e));
           (pe.push(w),
             (T[(r + 0) >> 2] = pe.length),
@@ -511,7 +511,7 @@
       var E = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
         _e = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
       function we(e, n) {
-        for (e = new Date(e.getTime()); 0 < n; ) {
+        for (e = new Date(e.getTime()); 0 < n;) {
           var t = e.getMonth(),
             r = (S(e.getFullYear()) ? E : _e)[t];
           if (!(n > r - e.getDate())) {
@@ -526,7 +526,7 @@
       }
       function be(e, n, t, r) {
         function o(e, n, t) {
-          for (e = 'number' == typeof e ? e.toString() : e || ''; e.length < n; ) e = t[0] + e;
+          for (e = 'number' == typeof e ? e.toString() : e || ''; e.length < n;) e = t[0] + e;
           return e;
         }
         function a(e, n) {
@@ -1246,14 +1246,14 @@
               }
             }
             if (i.postRun)
-              for ('function' == typeof i.postRun && (i.postRun = [i.postRun]); i.postRun.length; )
+              for ('function' == typeof i.postRun && (i.postRun = [i.postRun]); i.postRun.length;)
                 ((n = i.postRun.shift()), te.unshift(n));
             b(te);
           }
         }
         if (((a = a || N), !(0 < v))) {
           if (i.preRun)
-            for ('function' == typeof i.preRun && (i.preRun = [i.preRun]); i.preRun.length; )
+            for ('function' == typeof i.preRun && (i.preRun = [i.preRun]); i.preRun.length;)
               ((n = void 0), (n = i.preRun.shift()), Z.unshift(n));
           (b(Z),
             0 < v ||
@@ -1291,7 +1291,7 @@
         (i.run = Ne),
         i.preInit)
       )
-        for ('function' == typeof i.preInit && (i.preInit = [i.preInit]); 0 < i.preInit.length; )
+        for ('function' == typeof i.preInit && (i.preInit = [i.preInit]); 0 < i.preInit.length;)
           i.preInit.pop()();
       var qe = !0;
       return (

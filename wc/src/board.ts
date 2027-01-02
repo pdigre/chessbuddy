@@ -8,7 +8,7 @@ import { FEN } from '../../core/model/fen';
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { property } from 'lit-element/decorators.js';
 import { observable } from 'mobx';
-import { Square } from '../../core/service/rules.service';
+import type { Square } from '../../core/service/rules.service';
 import { css } from 'lit-element';
 
 export interface ChessBoardEvent {
