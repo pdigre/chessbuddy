@@ -1,13 +1,19 @@
 import { Chess, SQUARES } from 'chess.js';
 import { FEN } from '../model/fen';
-import { bluetoothService, mediaService, playService } from './index.service';
+import { bluetoothService, configService, mediaService, playService } from './index.service';
 
 export type PromotionPiece = 'b' | 'n' | 'r' | 'q';
 export type DetectedMove = [number, number] | [number, number, PromotionPiece];
 
 export class EboardService {
   /** Minimum stable duration (ms) before committing a move that can still slide further. */
-  slideDelayMs = 1000;
+  get slideDelayMs(): number {
+    return configService.bt.getSlideDelayMs();
+  }
+
+  set slideDelayMs(ms: number) {
+    configService.bt.slideDelay = ms;
+  }
 
   // Track last full board string (a8..h1) for move detection.
   private lastBrd: string | null = null;
@@ -99,8 +105,9 @@ export class EboardService {
       return;
     }
 
+    const slideDelayMs = this.slideDelayMs;
     if (
-      this.slideDelayMs > 0 &&
+      slideDelayMs > 0 &&
       EboardService.canContinueSlide(playService.fen, move[0], move[1], legalTargets)
     ) {
       this.pendingMove = { move, brd };
@@ -108,7 +115,7 @@ export class EboardService {
         if (this.pendingMove?.brd === brd && this.botBrd === null) {
           this.commitMove(move, brd);
         }
-      }, this.slideDelayMs);
+      }, slideDelayMs);
       return;
     }
 

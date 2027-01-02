@@ -322,11 +322,12 @@ describe('Eboard sliding move integration', () => {
     const prevSettle = bluetoothService.connectSettleMs;
     bluetoothService.connectSettleMs = 0;
     bluetoothService.registerDriver(customDriver);
+    configService.bt.driver = '';
 
     try {
       await bluetoothService.connect();
 
-      // Discovery merged filters from both default ChessnutDriver and customDriver
+      // Auto-detect (empty driver) merges filters from both default ChessnutDriver and customDriver
       expect(requestedOptions && 'filters' in requestedOptions).toBe(true);
       const filters = (requestedOptions as { filters: BluetoothLEScanFilter[] }).filters;
       expect(filters).toEqual(
@@ -355,6 +356,14 @@ describe('Eboard sliding move integration', () => {
       await bluetoothService.disconnect();
       expect(detached).toBe(true);
       expect(bluetoothService.getActiveDriver()).toBeNull();
+
+      // Selecting a specific Ble Driver restricts discovery filters to only that driver
+      requestedOptions = undefined;
+      configService.bt.driver = 'fake-pegasus';
+      await bluetoothService.connect();
+      const filteredOptions = requestedOptions as { filters: BluetoothLEScanFilter[] } | undefined;
+      expect(filteredOptions?.filters).toEqual([{ namePrefix: 'FakePegasus' }]);
+      expect(bluetoothService.getActiveDriver()?.id).toBe('fake-pegasus');
     } finally {
       await bluetoothService.disconnect();
       bluetoothService.unregisterDriver(customDriver.id);
@@ -364,5 +373,20 @@ describe('Eboard sliding move integration', () => {
         value: prevNavigator,
       });
     }
+  });
+
+  test('configured slideDelay in configService.bt controls eboard sliding settle delay', () => {
+    const startBrd = FEN.fen2brd(FEN.NEW_GAME);
+    eboardService.onBoardUpdate(startBrd);
+
+    configService.bt.slideDelay = 300;
+    expect(eboardService.slideDelayMs).toBe(300);
+
+    eboardService.onBoardUpdate(movePieceOnBoard(startBrd, 'e2', 'e3'));
+    jest.advanceTimersByTime(299);
+    expect(playService.log).toEqual([]);
+
+    jest.advanceTimersByTime(1);
+    expect(playService.log).toEqual(['e3']);
   });
 });

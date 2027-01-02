@@ -180,7 +180,10 @@ export class ConfigSelect extends LitElement {
     });
     return html`
       <md-outlined-select label=${this.label}>
-        <md-select-option></md-select-option>
+        <md-select-option
+          .selected=${!value}
+          value=""
+          @request-selection=${onSelect}></md-select-option>
         ${this.choices.map(
           name =>
             html` <md-select-option

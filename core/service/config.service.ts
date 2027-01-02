@@ -2,7 +2,6 @@ import { action, makeObservable, observable } from 'mobx';
 import { Bot } from '../model/bot';
 import { Human } from '../model/human';
 import { Clock } from '../model/clock';
-import { BT } from '../model/bt';
 import {
   playService,
   storageService,
@@ -25,7 +24,6 @@ export const enum ListType {
   Human,
   Bot,
   Clock,
-  BT,
 }
 
 export interface ListProps {
@@ -44,7 +42,6 @@ export class ConfigService extends Config {
   cursorClock = -1;
   cursorBot = -1;
   cursorHuman = -1;
-  cursorBT = -1;
   listMode = ListMode.None;
 
   constructor() {
@@ -55,12 +52,11 @@ export class ConfigService extends Config {
       cursorClock: observable,
       cursorBot: observable,
       cursorHuman: observable,
-      cursorBT: observable,
       listMode: observable,
       humans: observable,
       bots: observable,
       clocks: observable,
-      bts: observable,
+      bt: observable,
       game: observable,
       display: observable,
       switchTabAction: action,
@@ -129,17 +125,6 @@ export class ConfigService extends Config {
         getCursor: () => this.cursorClock,
         setCursor: (i: number) => (this.cursorClock = i),
         createItem: () => Clock.create(),
-      },
-    ],
-    [
-      ListType.BT,
-      {
-        tab: 5,
-        title: 'Bluetooth',
-        getItems: () => this.bts,
-        getCursor: () => this.cursorBT,
-        setCursor: (i: number) => (this.cursorBT = i),
-        createItem: () => BT.create(),
       },
     ],
   ]);

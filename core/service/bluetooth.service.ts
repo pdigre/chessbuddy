@@ -1,4 +1,3 @@
-import { BT } from '../model/bt';
 import { FEN } from '../model/fen';
 import { BleBoardDriver, EboardCue, withTimeout } from './ble.driver';
 import { ChessnutDriver } from './chessnut.driver';
@@ -36,18 +35,24 @@ export class BluetoothService {
 
   getActiveDriver = (): BleBoardDriver | null => this.activeDriver;
 
-  private findDriver(device: BluetoothDevice): BleBoardDriver | undefined {
-    return this.drivers.find(d => d.matches(device));
+  private getCandidateDrivers(): readonly BleBoardDriver[] {
+    const selectedId = configService.bt.driver;
+    if (!selectedId) {
+      return this.drivers;
+    }
+    const selected = this.drivers.find(d => d.id === selectedId);
+    return selected ? [selected] : [];
   }
 
-  addBT = () => {
-    this.chooseBtDevice()
-      .then(bt => {
-        configService.bts.push(new BT(bt.name, bt.id));
-      })
-      .catch(e => {
-        console.warn('Bluetooth: addBT failed', e);
-      });
+  private findDriver(device: BluetoothDevice): BleBoardDriver | undefined {
+    return this.getCandidateDrivers().find(d => d.matches(device));
+  }
+
+  hardReset = async () => {
+    // Force disconnect + small pause + reconnect. Helps recover from macOS/CoreBluetooth getting stuck.
+    await this.disconnect();
+    await new Promise<void>(r => setTimeout(r, 1200));
+    await this.connect();
   };
 
   disconnect = async () => {
@@ -197,6 +202,11 @@ export class BluetoothService {
   };
 
   private async chooseBtDevice(): Promise<BluetoothDevice> {
+    const candidates = this.getCandidateDrivers();
+    if (candidates.length === 0) {
+      throw new Error('No driver registered for BLE driver: ' + configService.bt.driver);
+    }
+
     const bt = navigator.bluetooth as Bluetooth & {
       getDevices?: () => Promise<BluetoothDevice[]>;
     };
@@ -212,8 +222,8 @@ export class BluetoothService {
       // getDevices not supported or not permitted yet; fall back to requestDevice
     }
 
-    const filters = this.drivers.flatMap(d => d.filters);
-    const optionalServices = Array.from(new Set(this.drivers.flatMap(d => d.optionalServices)));
+    const filters = candidates.flatMap(d => d.filters);
+    const optionalServices = Array.from(new Set(candidates.flatMap(d => d.optionalServices)));
 
     return await navigator.bluetooth.requestDevice({
       filters,
