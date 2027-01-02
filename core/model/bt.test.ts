@@ -2,15 +2,15 @@ import { describe, expect, it } from '@jest/globals';
 import { BT } from './bt';
 
 describe('BT config model', () => {
-  it('defaults driver to chessnut and slideDelay to 1000ms', () => {
+  it('defaults driver to Chessnut Air and slideDelay to 1000ms', () => {
     const bt = new BT();
-    expect(bt.driver).toBe('chessnut');
+    expect(bt.driver).toBe('Chessnut Air');
     expect(bt.slideDelay).toBe(1000);
     expect(bt.getSlideDelayMs()).toBe(1000);
   });
 
   it('parses numeric and string slideDelay values and falls back to default when invalid', () => {
-    const bt = new BT('chessnut', 500);
+    const bt = new BT('Chessnut Air', 500);
     expect(bt.getSlideDelayMs()).toBe(500);
 
     (bt as { slideDelay: unknown }).slideDelay = '250';

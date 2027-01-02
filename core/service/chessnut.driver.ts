@@ -49,6 +49,7 @@ function writeBit(p: number, grid: number[]) {
 
 export class ChessnutDriver implements BleBoardDriver {
   readonly id = 'chessnut';
+  readonly name = 'Chessnut Air';
   readonly filters: BluetoothLEScanFilter[] = [{ namePrefix: 'Chessnut' }];
   readonly optionalServices: BluetoothServiceUUID[] = [CN1, CN2, CN3, CN4, NUS_SERVICE_UUID];
 

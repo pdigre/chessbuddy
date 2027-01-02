@@ -1,5 +1,5 @@
 export class BT {
-  public static readonly DEFAULT_DRIVER = 'chessnut';
+  public static readonly DEFAULT_DRIVER = 'Chessnut Air';
   public static readonly DEFAULT_SLIDE_DELAY = 1000;
 
   constructor(

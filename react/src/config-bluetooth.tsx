@@ -8,7 +8,7 @@ import { bluetoothService } from '../../core/service/index.service';
 
 export const ConfigBluetooth = observer(({ config }: { config: ConfigService }) => {
   const item = config.bt;
-  const drivers = bluetoothService.getDrivers().map(d => d.id);
+  const drivers = bluetoothService.getDrivers().map(d => d.name);
 
   return (
     <div className="w-[800px] h-[400px] flex flex-col text-center [&>div]:text-left">

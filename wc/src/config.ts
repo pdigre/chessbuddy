@@ -58,7 +58,7 @@ export class Config extends MobxLitElement {
           <md-tabs class="text-lg text-center w-full">
             ${tab(0, 'chess', 'Game')} ${tab(1, 'monitor', 'Display')} ${tab(2, 'people', 'Humans')}
             ${tab(3, 'robot', 'Bots')} ${tab(4, 'av_timer', 'Clocks')}
-            ${tab(5, 'bluetooth', 'Bluetooth')}
+            ${tab(5, 'bluetooth', 'Eboard')}
           </md-tabs>
           <div class=${show()}><slot name="0"></slot></div>
           <div class=${show()}><slot name="1"></slot></div>
