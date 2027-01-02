@@ -14,7 +14,7 @@ export class Config implements model.Persist {
       humans: Human.initial,
       bots: Bot.initial,
       clocks: Clock.initial,
-      bts: BT.initial,
+      bt: BT.initial,
       display: Display.initial,
       game: Game.initial,
     },
@@ -24,7 +24,7 @@ export class Config implements model.Persist {
     public humans = Human.initial,
     public bots = Bot.initial,
     public clocks = Clock.initial,
-    public bts = BT.initial,
+    public bt = BT.initial,
     public display = Display.initial,
     public game = Game.initial
   ) {
@@ -32,7 +32,8 @@ export class Config implements model.Persist {
     this.humans = this.humans.map(h => new Human(h.name, h.email));
     this.bots = this.bots.map(b => new Bot(b.name, b.engine, b.skill, b.time, b.depth));
     this.clocks = this.clocks.map(c => new Clock(c.name, c.time));
-    this.bts = this.bts.map(b => new BT(b.name, b.description));
+    this.bt = this.initialize(new BT(), this.bt);
+    this.bt.slideDelay = this.bt.getSlideDelayMs();
     this.display = this.initialize(new Display(), this.display);
     this.game = this.initialize(new Game(), this.game);
   }

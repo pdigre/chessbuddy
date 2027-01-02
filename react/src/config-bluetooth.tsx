@@ -1,52 +1,39 @@
 import React from 'react';
-import { ConfigService, ListType } from '../../core/service/config.service';
+import { ConfigService } from '../../core/service/config.service';
 import { observer } from 'mobx-react';
-import { MdBluetoothConnected, MdDelete } from 'react-icons/md';
+import { MdBluetoothConnected } from 'react-icons/md';
 import { action } from 'mobx';
-import { ConfigButton } from './config-widgets';
-import { ConfigListTable } from './config-lists';
-import { bluetoothService } from 'service/index.service';
+import { ConfigButton, ConfigSelect, ConfigText } from './config-widgets';
+import { bluetoothService } from '../../core/service/index.service';
 
 export const ConfigBluetooth = observer(({ config }: { config: ConfigService }) => {
-  const { items, cursor, unselect, hasSelect, onSelect, onDelete } = config.getListLogic(
-    ListType.BT
-  );
-
-  const addBlueTooth = () => {
-    bluetoothService.addBT();
-    unselect();
-  };
-
-  const hardReset = async () => {
-    // Force disconnect + small pause + reconnect. Helps recover from macOS/CoreBluetooth getting stuck.
-    await bluetoothService.disconnect();
-    await new Promise<void>(r => setTimeout(r, 1200));
-    await bluetoothService.connect();
-  };
+  const item = config.bt;
+  const drivers = bluetoothService.getDrivers().map(d => d.id);
 
   return (
-    <div className="w-[800px] h-[400px] [&>div]:text-left">
-      <ConfigListTable onSelect={onSelect} cursor={cursor} items={items} />
-      <div className="[&>button]:mx-1">
-        <ConfigButton
-          onClick={action(addBlueTooth)}
-          label="Add BT"
-          icon={<MdBluetoothConnected />}
-        />
-        <ConfigButton onClick={onDelete} label="Delete" icon={<MdDelete />} disabled={!hasSelect} />
+    <div className="w-[800px] h-[400px] flex flex-col text-center [&>div]:text-left">
+      <div>
+        <ConfigSelect label="Ble Driver" id="driver" choices={drivers} item={item} />
+      </div>
+      <div>&nbsp;</div>
+      <div>
+        <ConfigText item={item} label="Slide Delay (ms)" id="slideDelay" />
+      </div>
+      <div>&nbsp;</div>
+      <div className="[&>button]:mx-2">
         <ConfigButton
           onClick={action(bluetoothService.connect)}
           label="Connect"
           icon={<MdBluetoothConnected />}
         />
         <ConfigButton
-          onClick={action(hardReset)}
+          onClick={action(bluetoothService.hardReset)}
           label="Hard Reset"
           icon={<MdBluetoothConnected />}
           outline={true}
         />
         <ConfigButton
-          onClick={action(action(bluetoothService.copyBoard))}
+          onClick={action(bluetoothService.copyBoard)}
           label="Copy Board"
           icon={<MdBluetoothConnected />}
           outline={true}

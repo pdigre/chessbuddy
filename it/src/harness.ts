@@ -14,6 +14,7 @@ import {
   playService,
   renderingService,
 } from '../../core/service/index.service';
+import { BT } from '../../core/model/bt';
 import { BotRunner } from '../../core/service/bot.service';
 import { ListMode } from '../../core/service/config.service';
 import type { messageType } from '../../core/service/message.service';
@@ -38,7 +39,8 @@ export function createCoreHarness() {
     configService.cursorClock = -1;
     configService.cursorBot = -1;
     configService.cursorHuman = -1;
-    configService.cursorBT = -1;
+    configService.bt.driver = BT.DEFAULT_DRIVER;
+    configService.bt.slideDelay = BT.DEFAULT_SLIDE_DELAY;
     configService.listMode = ListMode.None;
 
     playService.wplayer = undefined;
@@ -65,7 +67,6 @@ export function createCoreHarness() {
 
     clockService.reset();
     eboardService.reset();
-    eboardService.slideDelayMs = 1000;
     mediaService.onClose();
     messageService.show = false;
     messageService.title = undefined;
