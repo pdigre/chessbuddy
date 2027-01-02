@@ -1,44 +1,23 @@
-import typescriptEslint from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
-import prettier from 'eslint-plugin-prettier';
-import _import from 'eslint-plugin-import';
-import mobx from 'eslint-plugin-mobx';
-import react from 'eslint-plugin-react';
-import { fixupPluginRules } from '@eslint/compat';
-import globals from 'globals';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
-import { FlatCompat } from '@eslint/eslintrc';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-});
+import tseslint from 'typescript-eslint';
+import eslintReact from '@eslint-react/eslint-plugin';
+import importX from 'eslint-plugin-import-x';
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import globals from 'globals';
 
 export default [
-  ...compat.extends(
-    'eslint:recommended',
-    'plugin:@typescript-eslint/recommended',
-    'plugin:react/recommended',
-    'plugin:prettier/recommended'
-  ),
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  eslintReact.configs['recommended-typescript'],
+  eslintPluginPrettierRecommended,
   {
     plugins: {
-      '@typescript-eslint': typescriptEslint,
-      prettier,
-      import: fixupPluginRules(_import),
-      mobx,
-      react,
+      'import-x': importX,
     },
     languageOptions: {
       globals: {
         ...globals.browser,
       },
-      parser: tsParser,
       parserOptions: {
         ecmaFeatures: {
           jsx: true,
@@ -46,13 +25,7 @@ export default [
       },
     },
     settings: {
-      react: {
-        version: 'detect',
-      },
-      'import/parsers': {
-        '@typescript-eslint/parser': ['.ts', '.tsx'],
-      },
-      'import/resolver': {
+      'import-x/resolver': {
         typescript: {
           alwaysTryTypes: true,
         },
@@ -66,14 +39,14 @@ export default [
         },
       ],
       '@typescript-eslint/no-useless-constructor': 'off',
-      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-unused-vars': ['warn', { varsIgnorePattern: '^React$' }],
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',
       '@typescript-eslint/triple-slash-reference': 'off',
       'no-case-declarations': 'off',
-      'react/react-in-jsx-scope': 'off',
-      'import/no-useless-path-segments': 'off',
-      'mobx/missing-observer': 'off',
+      'import-x/no-useless-path-segments': 'off',
+      '@eslint-react/no-nested-component-definitions': 'warn',
+      '@eslint-react/static-components': 'warn',
     },
   },
 ];
