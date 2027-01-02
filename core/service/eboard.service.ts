@@ -42,6 +42,10 @@ export class EboardService {
     this.botBrd = brd;
   }
 
+  getExpectedBoard(): string | null {
+    return this.botBrd;
+  }
+
   copyBoard() {
     if (this.lastBrd) {
       const fen = playService.fen;

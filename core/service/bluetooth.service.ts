@@ -1,6 +1,7 @@
 import { FEN } from '../model/fen';
 import { BleBoardDriver, EboardCue, withTimeout } from './ble.driver';
 import { ChessnutDriver } from './chessnut.driver';
+import { PegasusDriver } from './pegasus.driver';
 import { configService, eboardService } from './index.service';
 
 export type { BleBoardDriver, EboardCue } from './ble.driver';
@@ -14,7 +15,7 @@ export class BluetoothService {
   private activeDevice: BluetoothDevice | null = null;
   private disconnectHandler?: () => void;
 
-  constructor(drivers: BleBoardDriver[] = [new ChessnutDriver()]) {
+  constructor(drivers: BleBoardDriver[] = [new ChessnutDriver(), new PegasusDriver()]) {
     this.drivers = [...drivers];
   }
 
