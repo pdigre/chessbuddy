@@ -1,3 +1,5 @@
+import { runInAction } from 'mobx';
+
 export interface ListItem {
   label: string;
   getName: () => string;
@@ -19,9 +21,25 @@ export const getProp = (obj: object, name: string) => {
     console.log('Get cannot find:' + name);
     return '';
   }
-  return prop![1];
+  return prop[1];
 };
-export const setProp = (obj: object, name: string, value: any) => {
+
+function coerceValue(current: unknown, value: unknown): unknown {
+  if (typeof current === 'boolean') {
+    if (typeof value === 'boolean') return value;
+    return String(value) === 'true';
+  }
+  if (typeof current === 'number') {
+    if (typeof value === 'number') return value;
+    const str = String(value).trim();
+    if (str === '') return 0;
+    const parsed = Number(str);
+    return Number.isNaN(parsed) ? value : parsed;
+  }
+  return value;
+}
+
+export const setProp = (obj: object, name: string, value: unknown) => {
   if (!obj) {
     console.log('Set object undefined:' + name);
     return '';
@@ -31,5 +49,6 @@ export const setProp = (obj: object, name: string, value: any) => {
     console.log('Set cannot find:' + name);
     return '';
   }
-  return Object.assign(obj, Object.fromEntries([[name, value]]));
+  const coerced = coerceValue(prop[1], value);
+  return runInAction(() => Object.assign(obj, Object.fromEntries([[name, coerced]])));
 };

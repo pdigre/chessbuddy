@@ -8,6 +8,7 @@ import {
   PLAYER_BAR_HEIGHT,
   RenderingService,
   SCREEN_MODES,
+  TouchScrollController,
   type ScreenEnvironment,
 } from './rendering.service';
 
@@ -205,5 +206,29 @@ describe('RenderingService screen detection and cycling', () => {
     expect(h1).toBeGreaterThan(0);
     expect(h2).toBeGreaterThan(0);
     renderingService.setScreenModeAction(prevMode);
+  });
+
+  test('exposes isSimulatedFrame and isCompact computed flags', () => {
+    const desktop = new RenderingService(MAC_DESKTOP);
+    expect(desktop.isSimulatedFrame).toBe(true);
+    expect(desktop.isCompact).toBe(false);
+
+    desktop.setScreenModeAction('iphone_v');
+    expect(desktop.isSimulatedFrame).toBe(true);
+    expect(desktop.isCompact).toBe(true);
+
+    desktop.setScreenModeAction('full');
+    expect(desktop.isSimulatedFrame).toBe(false);
+    expect(desktop.isCompact).toBe(false);
+  });
+
+  test('TouchScrollController tracks cumulative vertical scroll deltas', () => {
+    const controller = new TouchScrollController();
+    controller.onTouchStart(200);
+    expect(controller.onTouchMove(150)).toBe(50);
+    expect(controller.onTouchMove(120)).toBe(80);
+
+    controller.onTouchStart(300);
+    expect(controller.onTouchMove(330)).toBe(50);
   });
 });

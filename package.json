@@ -2,6 +2,7 @@
   "name": "chessbuddy-monorepo",
   "private": true,
   "workspaces": [
+    "angular",
     "core",
     "it",
     "react",

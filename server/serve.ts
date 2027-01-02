@@ -102,6 +102,7 @@ Bun.serve({
       '/manifest.json': '../public/manifest.json',
       '/openings.js': '../public/openings.js',
       '/wc.html': '../wc/dist/index.html',
+      '/angular.html': '../angular/dist/index.html',
     };
 
     if (staticFileRoutes[pathname]) {

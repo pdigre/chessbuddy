@@ -1,174 +1,122 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
-import { type PropertyValueMap, html } from 'lit';
+import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { MdDialog } from '@material/web/dialog/dialog';
-import { MessageService, type messageType } from '../../core/service/message.service';
-import { action } from 'mobx';
+import {
+  type MessageButton,
+  type MessageContent,
+  type MessageIcon,
+  MessageService,
+} from '../../core/service/message.service';
 import { TW_CSS, MD_ICONS } from './css';
 import { css, type TemplateResult } from 'lit-element';
 import { SVG_DRAW, SVG_KING } from './svg';
-import { configService } from '../../core/service/index.service';
+
+function renderIcon(icon?: MessageIcon) {
+  switch (icon) {
+    case 'check':
+      return html`<span class="material-symbols-outlined">check</span>`;
+    case 'cancel':
+      return html`<span class="material-symbols-outlined">cancel</span>`;
+    case 'queen':
+      return html`<span class="material-symbols-outlined">chess_queen</span>`;
+    case 'rook':
+      return html`<span class="material-symbols-outlined">chess_rook</span>`;
+    case 'knight':
+      return html`<span class="material-symbols-outlined">chess_knight</span>`;
+    case 'bishop':
+      return html`<span class="material-symbols-outlined">chess_bishop</span>`;
+    case 'king-white':
+    case 'king-black':
+      return SVG_KING;
+    case 'draw':
+      return SVG_DRAW;
+    default:
+      return '';
+  }
+}
+
+function renderContent(content: MessageContent) {
+  switch (content.kind) {
+    case 'about':
+      return html`<div>
+        ${content.description}
+        <ul>
+          ${content.links.map(
+            link => html`
+              <li>
+                <a href=${link.href} target="_blank" rel="noopener">${link.label}</a>
+              </li>
+            `
+          )}
+        </ul>
+      </div>`;
+    case 'end':
+      return html`<div class="text-3xl">
+        ${content.heading}
+        <img src=${content.imageSrc} alt=${content.heading} />
+      </div>`;
+    case 'text':
+      return html`${content.text}`;
+  }
+}
 
 @customElement('cb-message-dialog')
 export class MessageDialog extends MobxLitElement {
   @property({ attribute: false })
   public message!: MessageService;
-  public title = '';
-  public msg = '';
-  public buttons: ButtonType[] = [];
-  public clicked = '';
 
-  static styles = [css``, TW_CSS];
+  static styles = [
+    css`
+      .w svg {
+        color: white;
+      }
+      .b svg {
+        color: black;
+      }
+    `,
+    TW_CSS,
+  ];
 
   public render(): TemplateResult {
-    const onClick = action((e: MouseEvent) => (this.clicked = (e.target as HTMLElement).className));
+    const active = this.message.activeMessage;
     return html`
       ${MD_ICONS}
       <md-dialog
         id="message-dialog"
         type="alert"
         aria-labelledby="message"
-        .open=${this.message.show}
+        .open=${this.message.show && active !== null}
+        @cancel=${this.message.closeAction}
         class="text-center text-lg">
-        <div slot="headline">${this.title}</div>
-        <form slot="content" id="form-id" method="dialog">${getMsg(this.msg)}</form>
-        <div slot="actions">${this.buttons?.map(x => this.renderButton(x, onClick))}</div>
+        <div slot="headline">${active?.title ?? ''}</div>
+        <form slot="content" id="form-id" method="dialog">
+          ${active ? renderContent(active.content) : ''}
+        </form>
+        <div slot="actions">${active?.buttons.map(btn => this.renderButton(btn))}</div>
       </md-dialog>
     `;
   }
-  private renderButton(x: ButtonType, onClick: (e: MouseEvent) => void) {
-    switch (x.type ?? '') {
+
+  private renderButton(btn: MessageButton) {
+    const onClick = () => this.message.respondAction(btn.name);
+    const icon = renderIcon(btn.icon);
+    switch (btn.variant ?? 'filled') {
       case 'text':
-        return html`${x.custom ?? ''}
-          <md-text-button class="${x.name}" form="form-id" @click=${onClick}
-            >${x.icon ? html`<span class="material-symbols-outlined">${x.icon ?? ''}</span>` : ''}
-            ${x.html ?? ''}${x.label}</md-text-button
-          >`;
+        return html`<md-text-button class=${btn.name} form="form-id" @click=${onClick}
+          >${icon}${btn.label}</md-text-button
+        >`;
       case 'tonal':
-        return html`${x.custom ?? ''}
-          <md-filled-tonal-button class="${x.name}" form="form-id" @click=${onClick}
-            >${x.icon ? html`<span class="material-symbols-outlined">${x.icon ?? ''}</span>` : ''}
-            ${x.html ?? ''}${x.label}</md-filled-tonal-button
-          >`;
+        return html`<md-filled-tonal-button class=${btn.name} form="form-id" @click=${onClick}
+          >${icon}${btn.label}</md-filled-tonal-button
+        >`;
       case 'outlined':
-        return html`${x.custom ?? ''}
-          <md-outlined-button class="${x.name}" form="form-id" @click=${onClick}
-            >${x.icon ? html`<span class="material-symbols-outlined">${x.icon ?? ''}</span>` : ''}
-            ${x.html ?? ''}${x.label}</md-outlined-button
-          >`;
+        return html`<md-outlined-button class=${btn.name} form="form-id" @click=${onClick}
+          >${icon}${btn.label}</md-outlined-button
+        >`;
       default:
-        return html`${x.custom ?? ''}
-          <md-filled-button class="${x.name}" form="form-id" @click=${onClick}
-            >${x.icon ? html`<span class="material-symbols-outlined">${x.icon ?? ''}</span>` : ''}
-            ${x.html ?? ''}${x.label}</md-filled-button
-          >`;
+        return html`<md-filled-button class=${btn.name} form="form-id" @click=${onClick}
+          >${icon}${btn.label}</md-filled-button
+        >`;
     }
-  }
-  protected updated(_changedProperties: PropertyValueMap<any> | Map<PropertyKey, unknown>): void {
-    const dialog = this.shadowRoot!.getElementById('message-dialog') as MdDialog;
-    const func = (msg: messageType) => {
-      this.title = msg.title;
-      this.msg = msg.msg;
-      this.buttons = getButtons(msg.name);
-      const THIS = this;
-      dialog.show();
-      dialog.requestUpdate();
-      dialog.addEventListener('closed', function listener() {
-        dialog.removeEventListener('closed', listener);
-        if (msg.callback) {
-          msg.callback(THIS.clicked);
-        }
-      });
-    };
-    this.message.initialize(func);
-  }
-}
-
-function getButtons(name: string): ButtonType[] {
-  switch (name) {
-    case 'about':
-    case 'load':
-      return [{ name: 'ok', label: 'Ok' }];
-    case 'undo':
-    case 'revert':
-      return [
-        { name: 'y', label: 'Yes', icon: 'check' },
-        { name: 'n', label: 'No', icon: 'cancel', type: 'tonal' },
-      ];
-    case 'promotion':
-      return [
-        { name: 'q', label: 'Queen', icon: 'FaChessQueen' },
-        { name: 'r', label: 'Rook', icon: 'FaChessRook' },
-        { name: 'n', label: 'Knight', icon: 'FaChessKnight' },
-        { name: 'b', label: 'Bishop', icon: 'FaChessBishop' },
-      ];
-    case 'end':
-      const white = configService.game.white.split(' ')[0];
-      const black = configService.game.black.split(' ')[0];
-      return [
-        {
-          name: 'w',
-          label: white,
-          html: SVG_KING,
-          custom: html`<style>
-            .w svg {
-              color: white;
-            }
-          </style>`,
-        },
-        { name: 'draw', label: 'Draw', html: SVG_DRAW },
-        {
-          name: 'b',
-          label: black,
-          html: SVG_KING,
-          custom: html`<style>
-            .b svg {
-              color: black;
-            }
-          </style>`,
-        },
-      ];
-    default:
-      return [];
-  }
-}
-
-type ButtonType = {
-  name: string;
-  label: string;
-  icon?: string;
-  html?: TemplateResult;
-  custom?: TemplateResult;
-  type?: string;
-};
-
-function getMsg(name: string) {
-  switch (name) {
-    case 'about':
-      return html` <div>
-        This chess program is open source and available at github.
-        <ul>
-          <li>
-            <a href="https://github.com/pdigre/chessbuddy" target="_blank" rel="noopener">
-              Github pdigre/chessbuddy
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://github.com/pdigre/chessbuddy/wiki/User-guide"
-              target="_blank"
-              rel="noopener">
-              User Guide / instructions
-            </a>
-          </li>
-        </ul>
-      </div>`;
-    case 'end':
-      return html` <div class="text-3xl">
-        Who won?
-        <img src="/png/win.png" />
-      </div>`;
-    default:
-      return html`${name}`;
   }
 }

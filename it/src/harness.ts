@@ -70,25 +70,20 @@ export function createCoreHarness() {
     mediaService.onClose();
     messageService.show = false;
     messageService.title = undefined;
+    messageService.activeMessage = null;
 
     renderingService.rotation = 0;
     renderingService.showBlank = false;
   });
 
-  // Headless dialog host: captures messages and optionally replies like MessageDialog
+  // Headless dialog host: captures messages and optionally replies via messageService.respondAction
   let nextReply: string | undefined;
-  let pendingDialog: messageType | undefined;
   messageService.initialize(msg => {
     messages.push(msg);
-    pendingDialog = msg;
     if (nextReply !== undefined && msg.callback) {
       const reply = nextReply;
       nextReply = undefined;
-      pendingDialog = undefined;
-      runInAction(() => {
-        messageService.show = false;
-        msg.callback!(reply);
-      });
+      messageService.respondAction(reply);
     }
   });
 
@@ -102,12 +97,7 @@ export function createCoreHarness() {
 
     /** Answer the currently open dialog (simulates a user clicking a dialog button). */
     answerDialog(reply: string) {
-      const msg = pendingDialog;
-      pendingDialog = undefined;
-      runInAction(() => {
-        messageService.show = false;
-        msg?.callback?.(reply);
-      });
+      messageService.respondAction(reply);
     },
 
     /** Record every value transition of a MobX expression. */

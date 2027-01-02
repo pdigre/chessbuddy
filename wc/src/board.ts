@@ -1,10 +1,12 @@
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { editService, playService } from '../../core/service/index.service';
-import { ConfigService } from '../../core/service/config.service';
+import {
+  ConfigService,
+  DARK_SQUARE_COLOR,
+  LIGHT_SQUARE_COLOR,
+} from '../../core/service/config.service';
 import { EditService } from '../../core/service/edit.service';
 import { RenderingService } from '../../core/service/rendering.service';
-import { FEN } from '../../core/model/fen';
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { property } from 'lit-element/decorators.js';
 import { observable } from 'mobx';
@@ -27,54 +29,30 @@ export class Board extends MobxLitElement {
   @observable
   config!: ConfigService;
 
-  xy2square(x: number, y: number) {
-    const w = this.rendering.boardWidth;
-    const s = 'abcdefgh'.charAt((x * 8) / w) + '87654321'.charAt((y * 8) / w);
-    console.log('click ' + s);
-    return s as Square;
-  }
-
-  private readonly DARK_MODE = 'dark-mode';
-
   render() {
-    const { r90, r180, b2sq, sq2b, fen2b, onPieceDrop } = this.config.getBoardLogic();
+    const {
+      position,
+      orientation,
+      boardWidth,
+      lightSquareColor,
+      darkSquareColor,
+      markers,
+      isLightSquare,
+      xy2square,
+      onPieceDrop,
+      onPieceDragStart,
+      onSquareClick,
+    } = this.config.getBoardLogic();
 
-    if (this.rendering.darkTheme) {
-      document.body.classList.add(this.DARK_MODE);
-    } else {
-      document.body.classList.remove('dark-mode');
-    }
-
-    const marker = (sq: string, col: string) => `
-      ::part(${sq}) {
-        background: radial-gradient(${col}, transparent 90%);
-        background-color: ${side(((r90 ? 1 : 0) + sq.charCodeAt(0) + sq.charCodeAt(1)) % 2 == 1)}
-      }`;
-
-    const showMarkers = () => {
-      let markers = ``;
-      playService.markEdit(() => {
-        markers += marker(this.edit.editSquare, '#ff0000');
-      });
-      playService.markFacts(x => {
-        markers += marker(sq2b(x), '#fffc00');
-      });
-      playService.markHints((x, i) => {
-        markers += marker(sq2b(x), i > 1 ? '#80ff4c' : '#00ff4c');
-      });
-      playService.markCastling(x => {
-        markers += marker(sq2b(x), '#505050');
-      });
-      return markers;
-    };
-
-    const fen = this.rendering.showBlank
-      ? FEN.CLEAR_GAME
-      : this.edit.showEdit
-        ? this.edit.editFen
-        : playService.fen;
-
-    const side = (isWhite: boolean) => (isWhite ? 'rgb(240, 217, 181)' : 'rgb(181, 136, 99)');
+    const markerCss = markers
+      .map(
+        m => `
+      ::part(${m.square}) {
+        background: radial-gradient(${m.color}, transparent 90%);
+        background-color: ${isLightSquare(m.square) ? LIGHT_SQUARE_COLOR : DARK_SQUARE_COLOR};
+      }`
+      )
+      .join('');
 
     const onDrop = (e: CustomEvent<ChessBoardEvent>) => {
       if (!onPieceDrop(e.detail.source as Square, e.detail.target as Square)) {
@@ -84,30 +62,28 @@ export class Board extends MobxLitElement {
     };
 
     const onStart = (e: MouseEvent) => {
-      const boardFrom = this.xy2square(e.offsetX, e.offsetY);
-      return editService.showEdit || playService.pieceStartAction(b2sq(boardFrom));
+      return onPieceDragStart(xy2square(e.offsetX, e.offsetY));
     };
-    const h = this.rendering.boardWidth;
-    const STYLE = css`
-      width: ${h}px;
-      height: ${h}px;
-    `;
 
     const onClick = (e: MouseEvent) => {
-      const square = this.xy2square(e.offsetX, e.offsetY);
-      return editService.onSquareClick(square);
+      return onSquareClick(xy2square(e.offsetX, e.offsetY));
     };
-    const orientation = !r180 ? 'white' : 'black';
+
+    const STYLE = css`
+      width: ${boardWidth}px;
+      height: ${boardWidth}px;
+    `;
+
     return html`
       <style>
         chess-board {
-          --dark-color: ${side(r90)};
-          --light-color : ${side(!r90)};
+          --dark-color: ${darkSquareColor};
+          --light-color: ${lightSquareColor};
         }
-        ${showMarkers()}
+        ${markerCss}
       </style>
       <chess-board
-        position=${fen2b(fen)}
+        position=${position}
         @drag-start=${onStart}
         @drop=${onDrop}
         @click=${onClick}

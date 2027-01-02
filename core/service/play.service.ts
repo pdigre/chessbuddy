@@ -54,6 +54,7 @@ export class PlayService extends Play {
       setPlaying: action,
       initGame: action,
       undoTo: action,
+      toggleLogMarkAction: action,
       resetGameAction: action,
       startGameAction: action,
       editGameAction: action,
@@ -241,6 +242,10 @@ export class PlayService extends Play {
     this.fen = rulesService.replay(this.log, pos);
     this.clearAnalyzer();
   }
+
+  toggleLogMarkAction = (id: number) => {
+    this.undoTo(id === dashboardService.markLog ? -1 : id);
+  };
   private clearAnalyzer() {
     renderingService.startRefreshTimer();
     analyzerService.cp = 0;
@@ -352,12 +357,12 @@ export class PlayService extends Play {
   // Log / History Panel
 
   playButtonAction: VoidFunction = action(() => {
-    const isHistUndo = !dashboardService.showHist && dashboardService.markLog >= 0;
-    const isPlayUndo = this.isPlaying && dashboardService.showUndo;
+    const isHistUndo = dashboardService.isHistUndo;
+    const isPlayUndo = dashboardService.isPlayUndo;
     if (this.isComplete) this.resetGameAction();
     if (isHistUndo || isPlayUndo) {
       messageService.standard(isPlayUndo ? 'undo' : 'revert', reply => {
-        if (reply == 'Yes') {
+        if (reply === 'y' || reply === 'Yes') {
           this.initGame(
             this.log.slice(0, isPlayUndo ? dashboardService.undoPos : dashboardService.markLog)
           );

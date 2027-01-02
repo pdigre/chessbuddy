@@ -98,10 +98,8 @@ export class App extends MobxLitElement {
   render() {
     const size = renderingService.getSize();
     const isVertical = renderingService.isVertical;
-    const isSimulatedFrame =
-      renderingService.canCycleScreen && renderingService.screenMode !== 'full';
     const style = `width: ${size.width}px; height: ${size.height}px;${
-      isSimulatedFrame ? ' outline: 2px solid rgba(100, 116, 139, 0.7);' : ''
+      renderingService.isSimulatedFrame ? ' outline: 2px solid rgba(100, 116, 139, 0.7);' : ''
     }`;
     const boardAreaStyle = `height: ${renderingService.cpHeight}px;`;
 
@@ -126,7 +124,7 @@ export class App extends MobxLitElement {
           <md-text-button @click=${mediaService.playAllAction}>
             <span class="link material-symbols-outlined">refresh</span>
           </md-text-button>
-          <a class="link" href="index.html">wc</a>
+          <a class="link" href="angular.html">wc</a>
           ${
             renderingService.canCycleScreen
               ? html`<a class="link" href="#screen" @click=${this.cycleScreen}

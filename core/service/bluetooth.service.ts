@@ -1,3 +1,4 @@
+import { action } from 'mobx';
 import { FEN } from '../model/fen';
 import { BleBoardDriver, EboardCue, withTimeout } from './ble.driver';
 import { ChessnutDriver } from './chessnut.driver';
@@ -33,6 +34,8 @@ export class BluetoothService {
   };
 
   getDrivers = (): readonly BleBoardDriver[] => this.drivers;
+
+  getDriverNames = (): string[] => this.drivers.map(d => d.name);
 
   getActiveDriver = (): BleBoardDriver | null => this.activeDriver;
 
@@ -170,9 +173,9 @@ export class BluetoothService {
     await this.activeDriver?.clearLeds();
   };
 
-  copyBoard = () => {
+  copyBoard = action(() => {
     eboardService.copyBoard();
-  };
+  });
 
   beep = async (cue: EboardCue) => {
     await this.activeDriver?.beep(cue);

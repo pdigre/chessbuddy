@@ -1,10 +1,9 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { dashboardService } from '../../core/service/index.service';
-import { HistoryService } from '../../core/service/history.service';
+import { HistoryService, type LogRow } from '../../core/service/history.service';
 import { PlayService } from '../../core/service/play.service';
-import { action } from 'mobx';
+import { TouchScrollController } from '../../core/service/rendering.service';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';
 
@@ -13,30 +12,28 @@ export class PanelLog extends MobxLitElement {
   play!: PlayService;
   history!: HistoryService;
 
-  fingerStart = 0;
-  scrollStart = 0;
-  scrollMove = 0;
+  private touchScroll = new TouchScrollController();
+
   onTouchStartAction = (event: TouchEvent) => {
-    this.fingerStart = event.touches[0].pageY;
-    this.scrollStart = this.scrollMove;
+    this.touchScroll.onTouchStart(event.touches[0].pageY);
     event.preventDefault();
   };
   onTouchMoveAction = (event: TouchEvent) => {
-    const fingerMove = this.fingerStart - event.touches[0].pageY;
-    this.scrollMove = this.scrollStart + fingerMove;
-    //      scrollRef.current?.scroll({ top: scrollMove });
+    const top = this.touchScroll.onTouchMove(event.touches[0].pageY);
+    this.shadowRoot?.querySelector('.scroll-container')?.scroll({ top });
     event.preventDefault();
   };
 
-  clickAction = action((e: MouseEvent) => {
+  clickAction = (e: MouseEvent) => {
     const target = e.target as HTMLElement;
-    if (target.nodeName == 'TD') {
-      const i = +target.id;
-      dashboardService.setMarkLogAction(i);
-      e.preventDefault();
-      this.requestUpdate();
+    if (target.nodeName == 'TD' && target.id !== '') {
+      const id = Number.parseInt(target.id);
+      if (!Number.isNaN(id)) {
+        e.preventDefault();
+        this.play.toggleLogMarkAction(id);
+      }
     }
-  });
+  };
 
   static styles = [
     css`
@@ -58,46 +55,38 @@ export class PanelLog extends MobxLitElement {
     TW_CSS,
   ];
 
-  // dashboardService.markLog == -1
   render() {
-    this.history.enterLogCheck();
-
-    const logClickAction = (event: MouseEvent) => {
-      event.preventDefault();
-      const id = Number.parseInt((event.target as HTMLTableCellElement).id);
-      this.play.undoTo(id == dashboardService.markLog ? -1 : id);
-    };
-    const rows = this.history.getLogRows();
-    const mark = dashboardService.markLog;
+    const rows = this.history.getLogViewRows();
     return html`
-      <div class="m-0 p-0 w-full overflow-auto" ref="{scrollRef}">
+      <div class="scroll-container m-0 p-0 w-full overflow-auto">
         <table
           class="m-0 table-fixed w-full"
-          @touch-start=${this.onTouchStartAction}
-          @touch-move=${this.onTouchMoveAction}
+          @touchstart=${this.onTouchStartAction}
+          @touchmove=${this.onTouchMoveAction}
           @click=${this.clickAction}>
           <tbody>
-            ${this.renderRows(rows, mark)}
+            ${this.renderRows(rows)}
           </tbody>
         </table>
       </div>
     `;
   }
-  renderRows(rows: string[][], mark: number) {
+  renderRows(rows: LogRow[]) {
     return rows.map(
-      (row, iRow) => html`
+      row => html`
         <tr>
           <td class="td1 text-lg text-left">
-            <span class="text-sm">${iRow}</span>
+            <span class="text-sm">${row.moveNumber}</span>
           </td>
-          ${row.map((col, iCol) => {
-            const id = iRow * 2 + iCol;
-            return html`
-              <td id=${id.toString()} class="td text-center text-lg ${id === mark ? 'mark' : ''}">
-                ${col}
+          ${row.cells.map(
+            cell => html`
+              <td
+                id=${cell.index.toString()}
+                class="td text-center text-lg ${cell.isMarked ? 'mark' : ''}">
+                ${cell.san}
               </td>
-            `;
-          })}
+            `
+          )}
         </tr>
       `
     );

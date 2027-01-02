@@ -4,40 +4,40 @@ import { dashboardService } from '../../core/service/index.service';
 import { HistoryService } from '../../core/service/history.service';
 import { PlayService } from '../../core/service/play.service';
 import { GridWidget } from './main-widgets';
-import { action } from 'mobx';
 
 export const PanelLog = observer(
   ({ play, history }: { play: PlayService; history: HistoryService }) => {
-    history.enterLogCheck();
-
-    const logClickAction = action((event: MouseEvent<HTMLTableElement>) => {
+    const logClickAction = (event: MouseEvent<HTMLTableElement>) => {
       event.preventDefault();
       const id = Number.parseInt((event.target as HTMLTableCellElement).id);
-      play.undoTo(id === dashboardService.markLog ? -1 : id);
-    });
+      if (!Number.isNaN(id)) {
+        play.toggleLogMarkAction(id);
+      }
+    };
 
-    const viewLog = history.getLogRows().map((row, iRow) => (
-      <tr key={iRow} className="[&td]:p-[2px] [&td]:text-left [&td]:text-lg dark:text-white">
+    const viewLog = history.getLogViewRows().map(row => (
+      <tr
+        key={row.moveNumber}
+        className="[&td]:p-[2px] [&td]:text-left [&td]:text-lg dark:text-white">
         <td className="w-5">
-          <span className="text-red-900 text-sm dark:text-red-200">{iRow}</span>
+          <span className="text-red-900 text-sm dark:text-red-200">{row.moveNumber}</span>
         </td>
-        {row.map((col, iCol) => {
-          const id = iRow * 2 + iCol;
-          const marker = id === dashboardService.markLog ? ' bg-green-300' : '';
-          return (
-            <td
-              id={id.toString()}
-              key={id.toString()}
-              className={'w-30 p-[2px] text-center text-lg dark:text-white' + marker}>
-              {col}
-            </td>
-          );
-        })}
+        {row.cells.map(cell => (
+          <td
+            id={cell.index.toString()}
+            key={cell.index.toString()}
+            className={
+              'w-30 p-[2px] text-center text-lg dark:text-white' +
+              (cell.isMarked ? ' bg-green-300' : '')
+            }>
+            {cell.san}
+          </td>
+        ))}
       </tr>
     ));
 
     return (
-      <GridWidget onClickAction={logClickAction} scroll={dashboardService.markLog === -1}>
+      <GridWidget onClickAction={logClickAction} scroll={dashboardService.shouldAutoScrollLog}>
         {viewLog}
       </GridWidget>
     );

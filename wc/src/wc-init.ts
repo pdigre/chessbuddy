@@ -27,8 +27,10 @@ import { MdCheckbox } from '@material/web/checkbox/checkbox';
 import { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field';
 import { ConfigPopup, ConfigList } from './config-lists.ts';
 import { CP, FenInfo, PlayerInfoBar, Ticker } from './app-widgets.ts';
+import { renderingService } from '../../core/service/index.service.ts';
 
 export function wcInit() {
+  renderingService.enableBodyThemeClass();
   new Board();
   new CP();
   new PlayerInfoBar();

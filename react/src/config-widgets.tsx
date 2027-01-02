@@ -9,7 +9,6 @@ import {
   NativeSelect,
 } from '@mui/material';
 import { renderingService } from '../../core/service/index.service';
-import { action } from 'mobx';
 import { getProp, setProp } from '../../core/model/model';
 
 export const ConfigButton: React.FC<{
@@ -40,9 +39,8 @@ export const ConfigText: React.FC<{
   id: string;
 }> = ({ item, label, id }) => {
   const value = getProp(item, id);
-  const onChange = action((e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setProp(item, id, e.target.value)
-  );
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setProp(item, id, e.target.value);
   return <TextField label={label} id={id} size="medium" onChange={onChange} defaultValue={value} />;
 };
 
@@ -53,10 +51,10 @@ export const ConfigBoolean: React.FC<{
 }> = ({ item, label, id }) => {
   const value = getProp(item, id);
   const [v, setV] = useState(value);
-  const onChange = action((e: ChangeEvent<HTMLInputElement>) => {
+  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     setV(e.target.checked);
     setProp(item, id, e.target.checked);
-  });
+  };
   return (
     <FormControlLabel
       control={
@@ -83,11 +81,11 @@ export const ConfigSelect: React.FC<{
   if (prop == null) {
     return <div></div>;
   }
-  const onChange = action((e: ChangeEvent<HTMLSelectElement>) => {
+  const onChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;
     setProp(item, id, value);
     setV(value);
-  });
+  };
   return (
     <FormControl variant="filled">
       <InputLabel variant="standard" htmlFor={label}>

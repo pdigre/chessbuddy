@@ -3,6 +3,19 @@ import { action, makeObservable, observable } from 'mobx';
 import { FEN } from '../model/fen';
 import { configService } from './index.service';
 
+export interface EditFlagDescriptor {
+  id: 'wcck' | 'wccq' | 'bcck' | 'bccq' | 'bFirst';
+  label: string;
+}
+
+export const EDIT_FLAGS: readonly EditFlagDescriptor[] = [
+  { id: 'wcck', label: 'White castle-king' },
+  { id: 'wccq', label: 'White castle-queen' },
+  { id: 'bcck', label: 'Black castle-king' },
+  { id: 'bccq', label: 'Black castle-queen' },
+  { id: 'bFirst', label: 'Black goes first' },
+];
+
 export class EditService {
   showEdit = false;
   editSquare = '';
@@ -24,9 +37,11 @@ export class EditService {
       bcck: observable,
       bccq: observable,
       bFirst: observable,
+      editStart: action,
       editDoneAction: action,
       editPiece: action,
       editMove: action,
+      onSquareClick: action,
     });
   }
 
@@ -71,9 +86,9 @@ export class EditService {
     this.editFen = fenArr.join(' ');
   }
 
-  onSquareClick(square: chess.Square) {
+  onSquareClick = (square: chess.Square) => {
     if (this.showEdit) {
       this.editSquare = square;
     }
-  }
+  };
 }
