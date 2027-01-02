@@ -15,8 +15,9 @@ import { StorageService } from './storage.service';
 import { RenderingService } from './rendering.service';
 import { ClockService } from './clock.service';
 import { EditService } from './edit.service';
+import { isBrowser } from './browser.util';
 
-export const isBrowser = typeof window !== 'undefined';
+export { isBrowser };
 export const messageService = new MessageService();
 export const storageService = new StorageService();
 export const configService = new ConfigService();

@@ -2,7 +2,7 @@ import { MobxLitElement } from '@adobe/lit-mobx';
 import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { type GameEntry, HistoryService } from '../../core/service/history.service';
-import { TouchScrollController } from '../../core/service/rendering.service';
+import { TouchScrollController } from '../../core/service/browser.util';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';
 

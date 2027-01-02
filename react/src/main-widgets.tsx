@@ -1,5 +1,5 @@
 import React, { MouseEvent, ReactNode, TouchEvent, useRef } from 'react';
-import { TouchScrollController } from '../../core/service/rendering.service';
+import { TouchScrollController } from '../../core/service/browser.util';
 
 export const GridWidget = (props: {
   children: ReactNode[];
