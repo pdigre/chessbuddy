@@ -1,5 +1,5 @@
 import * as model from './model';
-import { isBrowser } from '../service/index.service.ts';
+import { isBrowser } from '../service/browser.util.ts';
 
 export class Render implements model.Persist {
   persist = () => ({

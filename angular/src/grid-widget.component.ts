@@ -6,7 +6,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { TouchScrollController } from '../../core/service/rendering.service';
+import { TouchScrollController } from '../../core/service/browser.util';
 
 @Component({
   selector: 'app-grid-widget',

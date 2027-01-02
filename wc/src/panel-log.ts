@@ -3,7 +3,7 @@ import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { HistoryService, type LogRow } from '../../core/service/history.service';
 import { PlayService } from '../../core/service/play.service';
-import { TouchScrollController } from '../../core/service/rendering.service';
+import { TouchScrollController } from '../../core/service/browser.util';
 import { css } from 'lit-element';
 import { TW_CSS } from './css.ts';
 

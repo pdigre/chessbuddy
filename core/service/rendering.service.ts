@@ -6,9 +6,12 @@ import {
   makeObservable,
   observable,
 } from 'mobx';
-import { isBrowser, storageService } from './index.service.ts';
+import { storageService } from './index.service.ts';
+import { isBrowser, registerServiceWorker, TouchScrollController } from './browser.util.ts';
 import { Render } from '../model/render.ts';
 import { Device } from '../model/device.ts';
+
+export { registerServiceWorker, TouchScrollController };
 
 export type ScreenMode = 'ipad_h' | 'ipad_v' | 'iphone_v' | 'full';
 
@@ -97,37 +100,6 @@ export function readBrowserEnvironment(): ScreenEnvironment {
     innerWidth: RenderingService.IPAD_H_PWA.width,
     innerHeight: RenderingService.IPAD_H_PWA.height,
   };
-}
-
-export function registerServiceWorker(url = '/service-worker.js', scope = '/'): void {
-  if (!isBrowser || !('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register(url, { scope })
-      .then(reg => {
-        console.log('Service worker registered:', reg.scope);
-      })
-      .catch(err => {
-        console.error('Service worker registration failed:', err);
-      });
-  });
-}
-
-export class TouchScrollController {
-  private fingerStart = 0;
-  private scrollStart = 0;
-  private scrollMove = 0;
-
-  onTouchStart(pageY: number): void {
-    this.fingerStart = pageY;
-    this.scrollStart = this.scrollMove;
-  }
-
-  onTouchMove(pageY: number): number {
-    const fingerMove = this.fingerStart - pageY;
-    this.scrollMove = this.scrollStart + fingerMove;
-    return this.scrollMove;
-  }
 }
 
 export class RenderingService extends Render {
