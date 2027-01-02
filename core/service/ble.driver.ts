@@ -2,6 +2,7 @@ export type EboardCue = 'move' | 'bot' | 'illegal' | 'timeWarning' | 'outOfTime'
 
 export interface BleBoardDriver {
   readonly id: string;
+  readonly name: string;
   readonly filters: BluetoothLEScanFilter[];
   readonly optionalServices: BluetoothServiceUUID[];
 

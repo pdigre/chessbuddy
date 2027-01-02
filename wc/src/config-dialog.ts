@@ -92,7 +92,7 @@ export class ConfigDialog extends MobxLitElement {
           <md-tabs class="text-lg text-center" aria-label="Content to view">
             ${tab(0, 'chess', 'Game')} ${tab(1, 'monitor', 'Display')} ${tab(2, 'people', 'Humans')}
             ${tab(3, 'robot', 'Bots')} ${tab(4, 'av_timer', 'Clocks')}
-            ${tab(5, 'bluetooth', 'Bluetooth')}
+            ${tab(5, 'bluetooth', 'Eboard')}
           </md-tabs>
           <slot name="${this.config.showTab}"></slot>
         </div>

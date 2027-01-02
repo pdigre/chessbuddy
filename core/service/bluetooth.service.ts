@@ -41,7 +41,7 @@ export class BluetoothService {
     if (!selectedId) {
       return this.drivers;
     }
-    const selected = this.drivers.find(d => d.id === selectedId);
+    const selected = this.drivers.find(d => d.name === selectedId || d.id === selectedId);
     return selected ? [selected] : [];
   }
 

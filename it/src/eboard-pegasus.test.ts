@@ -171,7 +171,7 @@ describe('DGT Pegasus BLE driver integration', () => {
       value: { bluetooth: mock.bluetooth },
     });
 
-    configService.bt.driver = 'pegasus';
+    configService.bt.driver = 'DGT Pegasus';
     await bluetoothService.connect();
   });
 
@@ -195,6 +195,7 @@ describe('DGT Pegasus BLE driver integration', () => {
     expect(opts.filters).toEqual([{ namePrefix: 'DGT_' }]);
     expect(opts.optionalServices).toEqual([PEGASUS_SERVICE_UUID]);
     expect(bluetoothService.getActiveDriver()?.id).toBe('pegasus');
+    expect(bluetoothService.getActiveDriver()?.name).toBe('DGT Pegasus');
 
     expect(mock.writes.map(w => Array.from(w))).toEqual([
       Array.from(CMD_RESET),

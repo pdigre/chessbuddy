@@ -30,6 +30,7 @@ function bytesToHex(bytes: Uint8Array): string {
 
 export class PegasusDriver implements BleBoardDriver {
   readonly id = 'pegasus';
+  readonly name = 'DGT Pegasus';
   readonly filters: BluetoothLEScanFilter[] = [{ namePrefix: 'DGT_' }];
   readonly optionalServices: BluetoothServiceUUID[] = [PEGASUS_SERVICE_UUID];
 

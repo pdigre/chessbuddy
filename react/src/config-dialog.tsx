@@ -88,7 +88,7 @@ export const ConfigDialog = observer(({ config }: { config: ConfigService }) => 
         <Tab
           component="a"
           onClick={prevent}
-          label={<div className="text-xl">Bluetooth</div>}
+          label={<div className="text-xl">Eboard</div>}
           icon={<FaConnectdevelop className="text-3xl" />}
           iconPosition="start"
           id="nav-tab-5"

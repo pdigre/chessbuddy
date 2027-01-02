@@ -270,6 +270,7 @@ describe('Eboard sliding move integration', () => {
 
     const customDriver: BleBoardDriver = {
       id: 'fake-pegasus',
+      name: 'Fake Pegasus',
       filters: [{ namePrefix: 'FakePegasus' }],
       optionalServices: ['00001800-0000-1000-8000-00805f9b34fb'],
       matches: device => (device.name || '').startsWith('FakePegasus'),
@@ -359,7 +360,7 @@ describe('Eboard sliding move integration', () => {
 
       // Selecting a specific Ble Driver restricts discovery filters to only that driver
       requestedOptions = undefined;
-      configService.bt.driver = 'fake-pegasus';
+      configService.bt.driver = 'Fake Pegasus';
       await bluetoothService.connect();
       const filteredOptions = requestedOptions as { filters: BluetoothLEScanFilter[] } | undefined;
       expect(filteredOptions?.filters).toEqual([{ namePrefix: 'FakePegasus' }]);
