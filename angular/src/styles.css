@@ -1,0 +1,36 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  --mat-sys-primary: #15803d;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #dcfce7;
+  --mat-sys-on-primary-container: #14532d;
+}
+
+html.dark {
+  color-scheme: dark;
+  --mat-sys-background: #14532d;
+  --mat-sys-surface: #14532d;
+  --mat-sys-surface-container: #166534;
+  --mat-sys-surface-container-high: #14532d;
+  --mat-sys-surface-container-highest: #1e293b;
+  --mat-sys-on-background: #ffffff;
+  --mat-sys-on-surface: #ffffff;
+  --mat-sys-on-surface-variant: #dcfce7;
+  --mat-sys-primary: #22c55e;
+  --mat-sys-on-primary: #052e16;
+  --mat-sys-outline: #86efac;
+  --mat-sys-outline-variant: #166534;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.cb-dialog-panel .mat-mdc-dialog-surface {
+  border-radius: 8px;
+}

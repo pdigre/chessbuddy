@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link href="/png/chessbuddy.png" rel="icon" />
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#317EFB" />
+    <meta content="default" name="mobile-web-app-status-bar-style" />
+    <meta content="yes" name="mobile-web-app-capable" />
+    <meta name="referrer" content="origin" />
+    <link rel="apple-touch-icon" href="/png/chessbuddy.png" />
+    <meta
+      content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+      name="viewport" />
+    <title>ChessBuddy (Angular)</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet" />
+    <script>
+      function BlockMove(event) {
+        event.preventDefault();
+      }
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="/openings.js"></script>
+  </head>
+  <body ontouchmove="BlockMove(event);">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <app-root></app-root>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

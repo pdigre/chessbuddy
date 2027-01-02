@@ -10,6 +10,7 @@ COPY core ./core
 COPY server ./server
 COPY react ./react
 COPY wc ./wc
+COPY angular ./angular
 RUN mkdir assets
 
 WORKDIR /usr/src/app/core
@@ -25,6 +26,13 @@ RUN cp dist/assets/* ../assets
 
 RUN echo "Installing dependencies and building wc..."
 WORKDIR /usr/src/app/wc
+RUN bun install
+RUN bun run test
+RUN bun run build
+RUN cp dist/assets/* ../assets
+
+RUN echo "Installing dependencies and building angular..."
+WORKDIR /usr/src/app/angular
 RUN bun install
 RUN bun run test
 RUN bun run build

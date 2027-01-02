@@ -33,7 +33,13 @@ export default defineConfig({
         ],
         globIgnores: ['**/stockfish.asm.js', 'service-worker.js'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/srv\//, /^\/ssr\//, /^\/wc\.html$/, /^\/health$/],
+        navigateFallbackDenylist: [
+          /^\/srv\//,
+          /^\/ssr\//,
+          /^\/wc\.html$/,
+          /^\/angular\.html$/,
+          /^\/health$/,
+        ],
         runtimeCaching: [
           {
             urlPattern: ({ sameOrigin, url }) =>
